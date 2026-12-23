@@ -27,17 +27,17 @@ SOFTWARE.
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>MatLib Studio — Autonomous Visualizer</title>
 <style>
-*{box-sizing:border-box} :root{color-scheme:dark;--bg:#0c1119;--surface:#131c28;--edge:#293747;--sub:#94a6ba;--text:#e6edf5;--accent:#4ce1b6} body{margin:0;background:var(--bg);color:var(--text);font:14px system-ui,-apple-system,sans-serif} button,input,select,textarea{font:inherit;color:inherit} button,select,input[type=number]{border:1px solid var(--edge);border-radius:7px;background:#182534;padding:8px 10px} button{cursor:pointer} button:hover{border-color:var(--accent)} button:disabled{opacity:.4;cursor:default} button.primary{background:var(--accent);color:#082a21;font-weight:750;border-color:var(--accent)} label{display:block;color:var(--sub);font-size:12px} label input, label select{display:block;width:100%;margin-top:5px} input[type=number]{width:100%;min-width:0} header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--edge);padding:16px 24px;gap:20px} h1{font-size:20px;margin:0;letter-spacing:-.5px} header .mark{color:var(--accent)} header p{margin:4px 0 0;color:var(--sub);font-size:12px} a{color:var(--accent)} main{display:grid;grid-template-columns:minmax(290px, .9fr) minmax(330px,1.2fr) minmax(205px,.55fr);gap:14px;max-width:1650px;margin:0 auto;padding:18px} section{background:var(--surface);border:1px solid var(--edge);border-radius:11px;min-width:0;overflow:hidden} .bar{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--edge);padding:12px 14px} .bar h2{font-size:13px;margin:0;font-weight:700}.sub{font-size:12px;color:var(--sub)} .body{padding:14px} .editor-wrap{position:relative;overflow:hidden;background:#0c141f}.editor-line{position:absolute;left:0;right:0;pointer-events:none;background:rgba(76,225,182,.19);border-left:3px solid var(--accent);z-index:0;display:none}.editor{position:relative;z-index:1;width:100%;min-height:480px;height:calc(100vh - 310px);resize:vertical;background:transparent;color:#c6e4ee;border:0;display:block;padding:15px;font:13px/1.65 ui-monospace,Consolas,monospace;tab-size:2;outline:none;white-space:pre}.editor:focus{box-shadow:inset 0 0 0 1px var(--accent)} .toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.toolbar select{flex:1;min-width:0}.stage{padding:12px;background:#0e1722}.stage canvas{display:block;width:100%;aspect-ratio:1;border:1px solid #536170;border-radius:6px;cursor:crosshair;touch-action:none}.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}.stat{background:#0e1722;border:1px solid var(--edge);padding:10px;border-radius:7px}.stat b{display:block;font:600 20px ui-monospace,monospace;margin-top:4px}.stat small{color:var(--sub)} .timeline{width:100%;accent-color:var(--accent);margin:12px 0}.controls{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.controls output{font:12px ui-monospace,monospace;margin-left:auto}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.settings h3{font-size:12px;letter-spacing:.07em;text-transform:uppercase;margin:19px 0 10px;color:var(--sub)} .settings h3:first-child{margin-top:0}.key{display:flex;gap:14px;flex-wrap:wrap;color:var(--sub);font-size:11px;margin-top:8px}.dot{display:inline-block;height:8px;width:8px;border-radius:50%;margin-right:4px} .events{max-height:185px;overflow:auto;display:flex;flex-direction:column;gap:3px;margin-top:8px}.events button{display:grid;grid-template-columns:52px 1fr;text-align:left;font:11px ui-monospace,monospace;gap:6px;background:#101923;padding:7px}.events button.selected{border-color:var(--accent)} .events span{color:var(--sub)} .warnings{padding:0 14px 12px;color:#ffc875;font-size:12px;max-height:130px;overflow:auto}.warning{display:block;margin:6px 0}.help{color:var(--sub);font-size:12px;line-height:1.55;margin:9px 0}.file{position:absolute;inline-size:1px;block-size:1px;opacity:0;overflow:hidden}.status{min-height:18px}.wide{grid-column:1/-1} details{margin-top:14px;color:var(--sub);font-size:12px;line-height:1.6} summary{cursor:pointer;color:var(--text)} footer{padding:8px 18px 22px;color:var(--sub);text-align:center;font-size:12px}.red{color:#ff9c99}.green{color:var(--accent)} @media(max-width:1120px){main{grid-template-columns: minmax(270px,1fr) minmax(350px,1.25fr)}.settings{grid-column:1/-1}.settings .body{display:grid;grid-template-columns:1fr 1fr;gap:20px}.editor{height:510px}}@media(max-width:730px){header{padding:12px 14px}header p{display:none}main{display:flex;flex-direction:column;padding:10px}.editor{height:330px;min-height:240px}.settings .body{display:block}.stage{padding:8px}}
+*{box-sizing:border-box} :root{color-scheme:dark;--bg:#0c1119;--surface:#131c28;--edge:#293747;--sub:#94a6ba;--text:#e6edf5;--accent:#4ce1b6} body{margin:0;background:var(--bg);color:var(--text);font:14px system-ui,-apple-system,sans-serif} button,input,select,textarea{font:inherit;color:inherit} button,select,input[type=number]{border:1px solid var(--edge);border-radius:7px;background:#182534;padding:8px 10px} button{cursor:pointer} button:hover{border-color:var(--accent)} button:disabled{opacity:.4;cursor:default} button.primary{background:var(--accent);color:#082a21;font-weight:750;border-color:var(--accent)} label{display:block;color:var(--sub);font-size:12px} label input, label select{display:block;width:100%;margin-top:5px} input[type=number]{width:100%;min-width:0} header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--edge);padding:16px 24px;gap:20px} h1{font-size:20px;margin:0;letter-spacing:-.5px} header .mark{color:var(--accent)} header p{margin:4px 0 0;color:var(--sub);font-size:12px} a{color:var(--accent)} main{display:grid;grid-template-columns:minmax(290px, .9fr) minmax(330px,1.2fr) minmax(205px,.55fr);gap:14px;max-width:1650px;margin:0 auto;padding:18px} section{background:var(--surface);border:1px solid var(--edge);border-radius:11px;min-width:0;overflow:hidden} .bar{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--edge);padding:12px 14px} .bar h2{font-size:13px;margin:0;font-weight:700}.sub{font-size:12px;color:var(--sub)} .body{padding:14px} .editor-shell{display:grid;grid-template-columns:82px minmax(0,1fr);background:#0c141f}.editor-columns{display:grid;grid-template-columns:82px 1fr;border-top:1px solid var(--edge);border-bottom:1px solid var(--edge);font-size:11px;color:var(--sub);background:#101923}.editor-columns span{padding:7px 8px}.editor-columns span:first-child{border-right:1px solid var(--edge);text-align:center}.time-gutter{position:relative;overflow:hidden;border-right:1px solid var(--edge);background:#101923}.time-gutter-track{position:absolute;inset:0 0 auto;will-change:transform}.time-row{position:absolute;left:0;right:0;display:flex;justify-content:flex-end;align-items:center;gap:4px;padding:0 7px;white-space:nowrap;overflow:auto;scrollbar-width:none}.time-row::-webkit-scrollbar{display:none}.time-row button{padding:0 2px;border:none;background:transparent;color:var(--sub);font:11px ui-monospace,Consolas,monospace;border-radius:2px;flex:none}.time-row button.done{color:var(--accent)}.time-row.active{background:rgba(76,225,182,.19)}.time-row button:hover{color:#fff;text-decoration:underline}.editor-wrap{position:relative;overflow:hidden;background:#0c141f}.editor-line{position:absolute;left:0;right:0;pointer-events:none;background:rgba(76,225,182,.19);border-left:3px solid var(--accent);z-index:0;display:none}.editor{position:relative;z-index:1;width:100%;min-height:480px;height:calc(100vh - 310px);resize:vertical;background:transparent;color:#c6e4ee;border:0;display:block;padding:15px;font:13px/1.65 ui-monospace,Consolas,monospace;tab-size:2;outline:none;white-space:pre}.editor:focus{box-shadow:inset 0 0 0 1px var(--accent)} .toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.toolbar select{flex:1;min-width:0}.stage{padding:12px;background:#0e1722}.stage canvas{display:block;width:100%;aspect-ratio:1;border:1px solid #536170;border-radius:6px;cursor:crosshair;touch-action:none}.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}.stat{background:#0e1722;border:1px solid var(--edge);padding:10px;border-radius:7px}.stat b{display:block;font:600 20px ui-monospace,monospace;margin-top:4px}.stat small{color:var(--sub)} .timeline{width:100%;accent-color:var(--accent);margin:12px 0}.controls{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.controls output{font:12px ui-monospace,monospace;margin-left:auto}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.settings h3{font-size:12px;letter-spacing:.07em;text-transform:uppercase;margin:19px 0 10px;color:var(--sub)} .settings h3:first-child{margin-top:0}.key{display:flex;gap:14px;flex-wrap:wrap;color:var(--sub);font-size:11px;margin-top:8px}.dot{display:inline-block;height:8px;width:8px;border-radius:50%;margin-right:4px} .warnings{padding:0 14px 12px;color:#ffc875;font-size:12px;max-height:130px;overflow:auto}.warning{display:block;margin:6px 0}.help{color:var(--sub);font-size:12px;line-height:1.55;margin:9px 0}.file{position:absolute;inline-size:1px;block-size:1px;opacity:0;overflow:hidden}.status{min-height:18px}.wide{grid-column:1/-1} details{margin-top:14px;color:var(--sub);font-size:12px;line-height:1.6} summary{cursor:pointer;color:var(--text)} footer{padding:8px 18px 22px;color:var(--sub);text-align:center;font-size:12px}.red{color:#ff9c99}.green{color:var(--accent)} @media(max-width:1120px){main{grid-template-columns: minmax(270px,1fr) minmax(350px,1.25fr)}.settings{grid-column:1/-1}.settings .body{display:grid;grid-template-columns:1fr 1fr;gap:20px}.editor{height:510px}}@media(max-width:730px){header{padding:12px 14px}header p{display:none}main{display:flex;flex-direction:column;padding:10px}.editor{height:330px;min-height:240px}.settings .body{display:block}.stage{padding:8px}}
 </style></head>
 <body>
 <header><div><h1><span class="mark">MATLIB</span> Studio</h1><p>Autonomous code visualizer · VEX V5</p></div><div class="toolbar"><button id="example">Load example</button><button id="export">Save project</button><button id="import">Open project</button><input id="projectFile" class="file" type="file" accept=".json,application/json"></div></header>
 <main>
 <section><div class="bar"><h2>Autonomous code</h2><button id="codeFileButton">Open C++ file</button><input id="codeFile" class="file" type="file" accept=".cpp,.cc,.cxx,.h,.txt"></div>
-<div class="body"><div class="toolbar"><select id="routine" aria-label="Autonomous routine"></select><button id="run" class="primary">Visualize</button></div><p class="help">Paste MatLib commands or an entire C++ file. Choose a routine and visualize.</p></div>
-<div class="editor-wrap"><div id="editorLine" class="editor-line" aria-hidden="true"></div><textarea id="code" class="editor" aria-label="C++ autonomous code" spellcheck="false" wrap="off"></textarea></div><div class="body sub status" id="status" aria-live="polite"></div><div class="warnings" id="warnings" aria-live="polite"></div></section>
+<div class="body"><div class="toolbar"><select id="routine" aria-label="Autonomous routine"></select><button id="run" class="primary">Visualize</button></div><p class="help">Paste MatLib commands or an entire C++ file. Times beside the code show elapsed time when each movement finishes.</p></div>
+<div class="editor-columns"><span>End time</span><span>C++ source</span></div><div class="editor-shell"><div class="time-gutter" aria-label="Movement completion times"><div id="codeTimes" class="time-gutter-track"></div></div><div class="editor-wrap"><div id="editorLine" class="editor-line" aria-hidden="true"></div><textarea id="code" class="editor" aria-label="C++ autonomous code" spellcheck="false" wrap="off"></textarea></div></div><div class="body sub status" id="status" aria-live="polite"></div><div class="warnings" id="warnings" aria-live="polite"></div></section>
 <section><div class="bar"><h2>Field preview</h2><span class="sub">Drag robot · drag handle to rotate</span></div><div class="stage"><canvas id="field" width="864" height="864" aria-label="Top-down robot motion field"></canvas><div class="key"><span><i class="dot" style="background:#4ce1b6"></i>Forward</span><span><i class="dot" style="background:#f7b955"></i>Reverse</span><span><i class="dot" style="background:#81a7ff"></i>Swing</span></div></div>
-<div class="body"><div class="controls"><button id="play" class="primary">▶ Play</button><button id="reset">↺ Reset</button><button id="back" aria-label="Previous event">◀</button><button id="next" aria-label="Next event">▶</button><select id="speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select><output id="clock">0.00 s</output></div><input id="time" class="timeline" type="range" min="0" max="1" step=".01" value="0" aria-label="Playback time"><div class="statrow"><div class="stat"><small>Est. time</small><b id="total">0 s</b></div><div class="stat"><small>Travel</small><b id="travel">0 in</b></div><div class="stat"><small>Heading</small><b id="heading">0°</b></div></div><h3 style="font-size:13px;margin-bottom:0">Command timeline</h3><div class="events" id="events"></div></div></section>
-<section class="settings"><div class="bar"><h2>Field & robot setup</h2></div><div class="body"><div><h3>Game field</h3><label>Field preset<select id="fieldPreset"><option value="match">Override · Match</option><option value="skills">Override · Skills</option><option value="blank">Blank grid</option><option value="custom" disabled>Custom image</option></select></label><div class="toolbar" style="margin-top:8px"><button id="upload">Upload field image</button><button id="clearImage">Blank field</button><input id="imageFile" class="file" type="file" accept="image/png,image/jpeg,image/webp"></div><p class="help" id="imageName">Override · Match</p><label><input type="checkbox" style="display:inline;width:auto" id="grid" checked> Show tile grid</label><h3>Starting position</h3><div class="fields"><label>X (in)<input id="x" type="number" value="36" min="0" max="144" step=".01"></label><label>Y (in)<input id="y" type="number" value="24" min="0" max="144" step=".01"></label><label class="wide">Default heading (°)<input id="startHeading" type="number" value="0" step="1"></label><label class="wide">Rotate entire route (°)<input id="rotation" type="number" value="0" step="0.1"></label></div><p class="help">Origin is bottom-left. 0° faces up, positive angles turn clockwise. <code>setStartingAngle()</code> overrides the default heading. Route rotation offsets every absolute heading and the whole path.</p></div><div><h3>Robot dimensions (in)</h3><div class="fields"><label>Width<input id="width" type="number" value="18" min="1" max="48" step=".25"></label><label>Length<input id="length" type="number" value="18" min="1" max="48" step=".25"></label><label class="wide">Track width<input id="track" type="number" value="14" min="1" max="48" step=".25"></label></div><h3>Speed calibration</h3><div class="fields"><label>Drive (in/s)<input id="moveSpeed" type="number" value="45" min="1" max="200" step="1"></label><label>Turn (°/s)<input id="turnSpeed" type="number" value="200" min="1" max="2000" step="1"></label></div><p class="help">Estimates at 100% power. Tune using measured robot speeds. The preview does not simulate PID overshoot, traction, collisions, or motors.</p><details><summary>Supported commands</summary><p>move, turn, swingLeft, swingRight (including Async), driveStop, setStartingAngle, power limits, waits, waitUntil(!isMoving/Turning/Swinging()), wing extensions and intake spin/stop. Numeric literals only. Unsupported code is flagged.</p></details></div></div></section>
+<div class="body"><div class="controls"><button id="play" class="primary">▶ Play</button><button id="reset">↺ Reset</button><button id="back" aria-label="Previous movement">◀</button><button id="next" aria-label="Next movement">▶</button><select id="speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select><output id="clock">0.00 s</output></div><input id="time" class="timeline" type="range" min="0" max="1" step=".01" value="0" aria-label="Playback time"><div class="statrow"><div class="stat"><small>Est. time</small><b id="total">0 s</b></div><div class="stat"><small>Travel</small><b id="travel">0 in</b></div><div class="stat"><small>Heading</small><b id="heading">0°</b></div></div></div></section>
+<section class="settings"><div class="bar"><h2>Field & robot setup</h2></div><div class="body"><div><h3>Game field</h3><label>Field preset<select id="fieldPreset"><option value="match">Override · Match</option><option value="skills">Override · Skills</option><option value="blank">Blank grid</option><option value="custom" disabled>Custom image</option></select></label><div class="toolbar" style="margin-top:8px"><button id="upload">Upload field image</button><button id="clearImage">Blank field</button><input id="imageFile" class="file" type="file" accept="image/png,image/jpeg,image/webp"></div><p class="help" id="imageName">Override · Match</p><label><input type="checkbox" style="display:inline;width:auto" id="grid" checked> Show tile grid</label><h3>Starting position</h3><div class="fields"><label>X (in)<input id="x" type="number" value="36" min="0" max="144" step=".01"></label><label>Y (in)<input id="y" type="number" value="24" min="0" max="144" step=".01"></label><label class="wide">Default heading (°)<input id="startHeading" type="number" value="0" step="1"></label><label class="wide">Rotate entire route (°)<input id="rotation" type="number" value="0" step="0.1"></label></div><p class="help">Origin is bottom-left. 0° faces up, positive angles turn clockwise. <code>setStartingAngle()</code> overrides the default heading. Route rotation offsets every absolute heading and the whole path.</p></div><div><h3>Robot dimensions (in)</h3><div class="fields"><label>Width<input id="width" type="number" value="18" min="1" max="48" step=".25"></label><label>Length<input id="length" type="number" value="18" min="1" max="48" step=".25"></label><label class="wide">Track width<input id="track" type="number" value="14" min="1" max="48" step=".25"></label></div><h3>Speed calibration</h3><div class="fields"><label>Drive (in/s)<input id="moveSpeed" type="number" value="45" min="1" max="200" step="1"></label><label>Turn (°/s)<input id="turnSpeed" type="number" value="200" min="1" max="2000" step="1"></label></div><p class="help">Estimates at 100% power, including a 0.10 s settling period after each movement. Tune using measured robot speeds. The preview does not simulate PID overshoot, traction, collisions, or mechanisms.</p><details><summary>Supported commands</summary><p>move, turn, swingLeft, swingRight (including Async), driveStop, setStartingAngle, power limits, waits, waitUntil(!isMoving/Turning/Swinging()). Numeric literals only. Known mechanism commands are ignored; unsupported code is flagged.</p></details></div></div></section>
 </main>
 <footer>Independent tool · Canvas geometry adapted from <a href="https://github.com/Ashton254/VEX-ZED-Path-Planner" target="_blank" rel="noopener">ZED Path Planner</a> (MIT) · Override field renders: <a href="https://field-rendering.jerryio.com/" target="_blank" rel="noopener">Jerrylum</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, converted to WebP and cropped for display) · Your code and field images stay in your browser.</footer>
 <script>
@@ -117,11 +117,9 @@ const demo=`void autonomous() {
   setStartingAngle(0);
   move(30);
   turn(90);
-  leftWingExtend();
   moveAsync(32);
   wait(0.6, sec);
   driveStop();
-  leftWingRetract();
   move(-12);
   swingRight(180);
   setMovePowerLimit(60);
@@ -149,8 +147,9 @@ function statements(r){
 }
 function simulate(r,opt={}){
  const cfg={x:36,y:24,heading:0,rotation:0,track:14,moveSpeed:45,turnSpeed:200,...opt};
- let p={x:cfg.x,y:cfg.y,h:cfg.heading+cfg.rotation,left:false,right:false,intake:0,flywheel:false}, t=0, active=null, limits={move:80,turn:80,swing:80};
- let segments=[],events=[],warnings=[],distance=0;
+ let p={x:cfg.x,y:cfg.y,h:cfg.heading+cfg.rotation}, t=0, active=null, limits={move:80,turn:80,swing:80};
+ let segments=[],events=[],completions=[],warnings=[],distance=0;
+ const settleTime=.1;
  const event=(s)=>events.push({t,line:s.line,label:s.raw,p:copy(p)});
  const poseAt=(a,u)=>{
   const h=a.from.h+a.delta*u;
@@ -165,19 +164,29 @@ function simulate(r,opt={}){
  };
  const advance=dt=>{
    let left=Math.max(0,dt);
-   if(active&&left>0){
-    const a=active,chunk=Math.min(left,a.duration-a.elapsed),u0=a.elapsed/a.duration,u1=(a.elapsed+chunk)/a.duration;
-    const from=copy(p),next={...p,...poseAt(a,u1)};
-    if(chunk>0)segments.push({t0:t,t1:t+chunk,from,to:next,kind:a.kind,line:a.line,label:a.label,at:u=>({...from,...poseAt(a,u0+(u1-u0)*u)})});
-    distance+=a.kind==='move'?Math.abs(a.dist*(u1-u0)):a.kind.startsWith('swing')?Math.abs(rad(a.delta*(u1-u0))*cfg.track/2):0;
-    p=next;t+=chunk;left-=chunk;a.elapsed+=chunk;if(a.elapsed>=a.duration-1e-9)active=null;
+   while(active&&left>1e-9){
+    const a=active,moving=a.elapsed<a.motionDuration-1e-9,end=moving?a.motionDuration:a.duration;
+    const chunk=Math.min(left,end-a.elapsed);
+    if(chunk<=1e-9)break;
+    const from=copy(p);
+    let next,at,kind;
+    if(moving){
+     const u0=a.elapsed/a.motionDuration,u1=(a.elapsed+chunk)/a.motionDuration;
+     next={...p,...poseAt(a,u1)};at=u=>({...from,...poseAt(a,u0+(u1-u0)*u)});kind=a.kind;
+     distance+=a.kind==='move'?Math.abs(a.dist*(u1-u0)):a.kind.startsWith('swing')?Math.abs(rad(a.delta*(u1-u0))*cfg.track/2):0;
+    }else{next=from;at=()=>from;kind='settle';}
+    segments.push({t0:t,t1:t+chunk,from,to:next,kind,line:a.line,label:a.label,at});
+    p=next;t+=chunk;left-=chunk;a.elapsed+=chunk;
+    if(a.elapsed>=a.duration-1e-9){completions.push({t,line:a.line,label:a.label,p:copy(p),interrupted:!!a.interrupted});active=null;}
    }
    if(left>1e-9){const from=copy(p);segments.push({t0:t,t1:t+left,from,to:from,kind:'wait',line:0,label:'wait',at:()=>from});t+=left;}
  };
  const finish=()=>{if(active)advance(active.duration-active.elapsed)};
+ // Interrupted asynchronous motion settles at its actual stopping position.
+ const stopActive=()=>{if(!active)return;if(active.elapsed<active.motionDuration-1e-9){active.motionDuration=active.elapsed;active.duration=active.elapsed+settleTime;active.interrupted=true;}finish();};
  const warn=(s,msg)=>warnings.push('Line '+s.line+': '+msg);
  const controls=/\b(?:if|for|while|switch|do)\s*\(/;
- if(controls.test(r.body.replace(/"(?:\\.|[^"\\])*"/g,'')))return {segments,events,warnings:['Control flow is unsupported. Paste a straight-line autonomous function or unroll its loops and branches.'],duration:0,distance:0,initial:copy(p),final:copy(p)};
+ if(controls.test(r.body.replace(/"(?:\\.|[^"\\])*"/g,'')))return {segments,events,completions,warnings:['Control flow is unsupported. Paste a straight-line autonomous function or unroll its loops and branches.'],duration:0,distance:0,initial:copy(p),final:copy(p)};
  const initial=copy(p);
  for(const s of statements(r)){
   const m=s.raw.match(/^([\w.]+)\s*\(([\s\S]*)\)$/);if(!m){warn(s,'Unsupported statement; skipped.');continue;}
@@ -190,8 +199,8 @@ function simulate(r,opt={}){
    const delta=isMove?0:n+cfg.rotation-p.h,dist=isMove?n:0,rate=isMove?cfg.moveSpeed:cfg.turnSpeed*(sw ? .5 : 1);
    const base=isMove?'move':sw?'swing':'turn';
    const d=(isMove?Math.abs(dist):Math.abs(delta))/(Math.max(.01,rate)*Math.max(.01,limits[base]/100));
-   active=null;event(s);
-   if(d>0){active={from:copy(p),kind,dist,delta,duration:d,elapsed:0,line:s.line,label:s.raw};if(!name.endsWith('Async'))finish();}
+   stopActive();event(s);
+   active={from:copy(p),kind,dist,delta,motionDuration:d,duration:d+settleTime,elapsed:0,line:s.line,label:s.raw};if(!name.endsWith('Async'))finish();
    continue;
   }
   const lim=name.match(/^set(Move|Turn|Swing)PowerLimit$/);
@@ -202,17 +211,14 @@ function simulate(r,opt={}){
    event(s);advance(n/(['msec','ms'].includes(unit)?1000:1));continue;
   }
   if(name==='waitUntil'){const check=arg.trim().match(/^!\s*is(Moving|Turning|Swinging)\s*\(\s*\)$/);if(check){event(s);if(active&&((check[1]==='Moving'&&active.kind==='move')||(check[1]==='Turning'&&active.kind==='turn')||(check[1]==='Swinging'&&active.kind.startsWith('swing'))))finish();continue;}}
-  if(name==='driveStop'){active=null;event(s);continue;}
-  const wing=name.match(/^(left|right)Wing(Extend|Retract)$/);
-  if(wing){p[wing[1]]=wing[2]==='Extend';event(s);continue;}
-  if(name==='intake.spin'){p.intake=args[0]==='reverse'?-1:1;event(s);continue;}
-  if(name==='intake.stop'){p.intake=0;event(s);continue;}
-  if(name==='flywheelToggle'){p.flywheel=!p.flywheel;event(s);continue;}
+  if(name==='driveStop'){event(s);stopActive();continue;}
+  // Mechanism commands do not contribute to this drivetrain-only preview.
+  if(/^(?:(?:left|right)Wing(?:Extend|Retract)|(?:intake|lift|flywheel|lock)(?:\.\w+|Toggle|On|Off)?)$/i.test(name))continue;
   if(/^Brain\.Screen\.|^Controller1\.Screen\.|^set(?:Move|Turn|Swing)(?:Constants|Threshold|Profile)$|^drive(?:Brake|Coast|Hold)$/.test(name)){event(s);continue;}
   warn(s,'Unsupported command '+name+'; timing and motion may be incomplete.');event(s);
  }
  if(active){warnings.push('Routine ends with asynchronous motion still running; preview continues until its target.');finish();}
- return {segments,events,warnings,duration:t,distance,initial,final:copy(p)};
+ return {segments,events,completions,warnings,duration:t,distance,initial,final:copy(p)};
 }
 function sample(plan,t){
  t=clamp(t,0,plan.duration);
@@ -248,10 +254,10 @@ function compile(preferred){
  if(invalid()){$('status').textContent='Check robot and field settings.';return;}
  playing=false;prev=null;time=0;selectedEvent=null;lastLine=0;selectRoutines(preferred);
  plan=MatLib.simulate(available.find(r=>r.name===$('routine').value)||available[0],options());
- $('status').textContent=plan.events.length+' commands · '+plan.warnings.length+' warning'+(plan.warnings.length===1?'':'s');
+ $('status').textContent=plan.completions.length+' movements · '+plan.warnings.length+' warning'+(plan.warnings.length===1?'':'s');
  $('warnings').replaceChildren(...plan.warnings.map(w=>{const el=document.createElement('span');el.className='warning';el.textContent=w;return el;}));
  $('time').max=Math.max(.01,plan.duration);$('total').textContent=plan.duration.toFixed(1)+' s';$('total').className=plan.duration>15?'red':'green';$('travel').textContent=plan.distance.toFixed(0)+' in';
- $('events').replaceChildren(...plan.events.map(e=>{const b=document.createElement('button'),s=document.createElement('span'),d=document.createElement('div');s.textContent=e.t.toFixed(2)+'s';d.textContent=e.label;b.append(s,d);b.title='Line '+e.line;b.onclick=()=>{playing=false;time=e.t;selectedEvent=e;render();};return b;}));
+ buildCodeTimes();
  render();save();
 }
 function render(){
@@ -262,7 +268,7 @@ function render(){
  if(fieldImg){if(fieldMode==='match'||fieldMode==='skills'){ctx.drawImage(fieldImg,8,8,484,484,0,0,canvas.width,canvas.height);}else ctx.drawImage(fieldImg,0,0,canvas.width,canvas.height);}
  if($('grid').checked){ctx.strokeStyle=fieldImg?'rgba(255,255,255,.38)':'#54616d';ctx.lineWidth=1.5;for(let i=0;i<=144;i+=24){ctx.beginPath();ctx.moveTo(X(i),0);ctx.lineTo(X(i),canvas.height);ctx.moveTo(0,Y(i));ctx.lineTo(canvas.width,Y(i));ctx.stroke();}}
  if(!fieldImg){ctx.font='18px system-ui';ctx.fillStyle='#9baaba';ctx.textAlign='center';for(let i=0;i<144;i+=24){ctx.fillText(i+12,X(i+12),canvas.height-8);ctx.fillText(i+12,25,Y(i+12));}}
- for(const seg of plan.segments){if(seg.kind==='wait'||seg.kind==='turn')continue;const dx=seg.to.x-seg.from.x,dy=seg.to.y-seg.from.y;
+ for(const seg of plan.segments){if(seg.kind==='wait'||seg.kind==='settle'||seg.kind==='turn')continue;const dx=seg.to.x-seg.from.x,dy=seg.to.y-seg.from.y;
  const reverse=dx*Math.sin(seg.from.h*Math.PI/180)+dy*Math.cos(seg.from.h*Math.PI/180)<0;
  ctx.strokeStyle=seg.kind.startsWith('swing')?'#81a7ff':reverse?'#f7b955':'#4ce1b6';ctx.lineWidth=4;ctx.globalAlpha=.5;
  // Reuse the ZED path segment length helper for adaptive sampling.
@@ -278,24 +284,37 @@ function render(){
  const w=value('width')*S,l=value('length')*S;
  ctx.fillStyle='#c9f4eb';ctx.strokeStyle='#0e4038';ctx.lineWidth=3;ctx.fillRect(-w/2,-l/2,w,l);ctx.strokeRect(-w/2,-l/2,w,l);
  ctx.fillStyle='#284e48';for(const side of [-1,1])ctx.fillRect(side*w*.42-5,-l*.36,10,l*.72);
- ctx.fillStyle='#20a98f';if(p.left)ctx.fillRect(-w*.9,-l*.34,w*.4,l*.15);if(p.right)ctx.fillRect(w*.5,-l*.34,w*.4,l*.15);
- if(p.intake){ctx.fillStyle=p.intake>0?'#39c9a3':'#f7b955';ctx.fillRect(-w*.38,-l*.49,w*.76,l*.12);}
- if(p.flywheel){ctx.fillStyle='#6d8fff';ctx.beginPath();ctx.arc(0,l*.12,w*.18,0,Math.PI*2);ctx.fill();}
  ctx.strokeStyle='#123a31';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(0,l*.15);ctx.lineTo(0,-l*.34);ctx.lineTo(-w*.15,-l*.14);ctx.moveTo(0,-l*.34);ctx.lineTo(w*.15,-l*.14);ctx.stroke();ctx.restore();
  if(!playing&&time===0){const handle=rotationHandle(first);ctx.strokeStyle='#4ce1b6';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(X(first.x),Y(first.y));ctx.lineTo(X(handle.x),Y(handle.y));ctx.stroke();ctx.fillStyle='#4ce1b6';ctx.beginPath();ctx.arc(X(handle.x),Y(handle.y),9,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#10251f';ctx.lineWidth=2;ctx.stroke();}
  $('time').value=time;$('clock').textContent=time.toFixed(2)+' / '+plan.duration.toFixed(2)+' s';$('heading').textContent=p.h.toFixed(0)+'°';$('play').textContent=playing?'❚❚ Pause':'▶ Play';$('play').disabled=plan.duration<=0;
- let i=selectedEvent?plan.events.indexOf(selectedEvent):plan.events.findLastIndex(e=>e.t<=time);Array.from($('events').children).forEach((b,j)=>b.classList.toggle('selected',j===i));
- if(i>=0){highlightLine(plan.events[i].line,true);}else highlightLine(0,false);
+ const activeLine=selectedEvent?.line??plan.events.findLast(e=>e.t<=time)?.line??0;
+ highlightLine(activeLine,true);
 }
-function highlightLine(line,follow){const editor=$('code'),highlight=$('editorLine');if(!line||line>editor.value.split('\n').length){highlight.style.display='none';lastLine=0;return;}const css=getComputedStyle(editor),height=parseFloat(css.lineHeight),padding=parseFloat(css.paddingTop);const y=padding+(line-1)*height;
- if(follow&&line!==lastLine&&document.activeElement!==editor&&(y-editor.scrollTop<0||y+height-editor.scrollTop>editor.clientHeight)){editor.scrollTop=Math.max(0,y-editor.clientHeight*.35);}
- lastLine=line;highlight.style.display='block';highlight.style.top=(y-editor.scrollTop)+'px';highlight.style.height=height+'px';}
- $('code').addEventListener('scroll',()=>highlightLine(lastLine,false));
+function editorMetrics(){const css=getComputedStyle($('code'));return {height:parseFloat(css.lineHeight),padding:parseFloat(css.paddingTop)};}
+function buildCodeTimes(){
+ const {height,padding}=editorMetrics(),groups=new Map();
+ for(const e of plan.completions){if(!groups.has(e.line))groups.set(e.line,[]);groups.get(e.line).push(e);}
+ $('codeTimes').replaceChildren(...Array.from(groups,([line,entries])=>{
+  const row=document.createElement('div');row.className='time-row';row.dataset.line=line;row.style.top=(padding+(line-1)*height)+'px';row.style.height=height+'px';
+  for(const e of entries){const btn=document.createElement('button');btn.textContent=e.t.toFixed(2)+'s';btn.dataset.time=e.t;btn.title=e.label+' completes at '+e.t.toFixed(2)+' s'+(e.interrupted?' (interrupted)':'');btn.setAttribute('aria-label','Seek to '+e.label+' completion at '+e.t.toFixed(2)+' seconds');btn.onclick=()=>seekCompletion(e);row.append(btn);}
+  return row;
+ }));
+}
+function seekCompletion(e){playing=false;prev=null;time=e.t;selectedEvent=e;render();}
+function highlightLine(line,follow){
+ const editor=$('code'),highlight=$('editorLine'),{height,padding}=editorMetrics();
+ if(!line||line>editor.value.split('\n').length){highlight.style.display='none';line=0;}
+ else{const y=padding+(line-1)*height;if(follow&&line!==lastLine&&document.activeElement!==editor&&(y-editor.scrollTop<0||y+height-editor.scrollTop>editor.clientHeight))editor.scrollTop=Math.max(0,y-editor.clientHeight*.35);
+ highlight.style.display='block';highlight.style.top=(y-editor.scrollTop)+'px';highlight.style.height=height+'px';}
+ lastLine=line;$('codeTimes').style.transform='translateY('+(-editor.scrollTop)+'px)';
+ for(const row of $('codeTimes').children){row.classList.toggle('active',Number(row.dataset.line)===line);for(const btn of row.children)btn.classList.toggle('done',time>=Number(btn.dataset.time)-1e-6);}
+}
+$('code').addEventListener('scroll',()=>highlightLine(lastLine,false));
  function tick(now){if(playing&&plan){selectedEvent=null;if(prev!==null)time=Math.min(plan.duration,time+(now-prev)/1000*value('speed'));prev=now;if(time>=plan.duration){playing=false;prev=null;}render();}else prev=null;requestAnimationFrame(tick);}
 $('play').onclick=()=>{if(time>=plan.duration)time=0;playing=!playing;selectedEvent=null;prev=null;render();};
 $('reset').onclick=()=>{playing=false;selectedEvent=null;time=0;render()};$('time').oninput=()=>{playing=false;selectedEvent=null;time=Math.min(plan.duration,value('time'));render();};
-$('back').onclick=()=>{playing=false;selectedEvent=null;time=plan.events.filter(e=>e.t<time-.001).at(-1)?.t||0;render()};
-$('next').onclick=()=>{playing=false;selectedEvent=null;time=plan.events.find(e=>e.t>time+.001)?.t??plan.duration;render()};
+$('back').onclick=()=>{const e=plan.completions.filter(e=>e.t<time-.001).at(-1);if(e)seekCompletion(e);else{$('reset').click();}};
+$('next').onclick=()=>{const e=plan.completions.find(e=>e.t>time+.001);if(e)seekCompletion(e);else{playing=false;selectedEvent=null;time=plan.duration;render();}};
 $('run').onclick=()=>compile();$('routine').onchange=()=>compile($('routine').value);
 $('code').oninput=()=>{clearTimeout(timer);timer=setTimeout(()=>compile(),300)};
 $('example').onclick=()=>{$('code').value=MatLib.demo;compile('autonomous')};
@@ -327,7 +346,7 @@ $('upload').onclick=()=>$('imageFile').click();$('clearImage').onclick=()=>apply
 $('imageFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>30*1024*1024){$('status').textContent='Choose PNG, JPG or WebP under 30 MB.';return;}
  try{const bmp=await createImageBitmap(f),c=document.createElement('canvas');c.width=Math.min(1200,bmp.width);c.height=Math.max(1,Math.round(bmp.height*c.width/bmp.width));if(c.height>1200){c.width=Math.max(1,Math.round(c.width*1200/c.height));c.height=1200;}c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);bmp.close();applyField('custom',c.toDataURL('image/webp',.88),f.name);}catch{$('status').textContent='Unable to read image.';}e.target.value='';};
 $('codeFileButton').onclick=()=>$('codeFile').click();$('codeFile').onchange=async e=>{const f=e.target.files[0];if(f){if(f.size>2000000){$('status').textContent='C++ file too large.';return;}$('code').value=await f.text();compile();}e.target.value='';};
-function restore(d){if(typeof d.code!=='string'||d.version!==1)throw Error('Invalid project');$('code').value=d.code;
+function restore(d){if(typeof d.code!=='string'||d.version!==1)throw Error('Invalid project');const oldExample=MatLib.demo.replace('  moveAsync(32);','  leftWingExtend();\n  moveAsync(32);').replace('  move(-12);','  leftWingRetract();\n  move(-12);');$('code').value=d.code===oldExample?MatLib.demo:d.code;
  for(const id of settingIds){const n=Number(d.settings?.[id]);if(Number.isFinite(n)&&d.settings?.[id]!==undefined){const el=$(id),prior=el.value;el.value=n;if(!el.validity.valid)el.value=prior;}}
  $('grid').checked=d.grid!==false;compile(d.routine);if(/^data:image\/(png|jpeg|webp);base64,/.test(d.imageData||''))applyField('custom',d.imageData,String(d.imageName||'Custom field'));else applyField(['match','skills','blank'].includes(d.fieldMode)?d.fieldMode:'match');save();}
 $('export').onclick=()=>{const a=document.createElement('a');const url=URL.createObjectURL(new Blob([JSON.stringify(snapshot(),null,2)],{type:'application/json'}));a.href=url;a.download='matlib-project.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
