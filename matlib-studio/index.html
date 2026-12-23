@@ -1,0 +1,306 @@
+<!doctype html>
+<!-- Upstream MIT license
+MIT License
+
+Copyright (c) 2025 Ashton254
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+-->
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>MatLib Studio — Autonomous Visualizer</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--bg:#0c1119;--surface:#131c28;--edge:#293747;--sub:#94a6ba;--text:#e6edf5;--accent:#4ce1b6} body{margin:0;background:var(--bg);color:var(--text);font:14px system-ui,-apple-system,sans-serif} button,input,select,textarea{font:inherit;color:inherit} button,select,input[type=number]{border:1px solid var(--edge);border-radius:7px;background:#182534;padding:8px 10px} button{cursor:pointer} button:hover{border-color:var(--accent)} button:disabled{opacity:.4;cursor:default} button.primary{background:var(--accent);color:#082a21;font-weight:750;border-color:var(--accent)} label{display:block;color:var(--sub);font-size:12px} label input, label select{display:block;width:100%;margin-top:5px} input[type=number]{width:100%;min-width:0} header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--edge);padding:16px 24px;gap:20px} h1{font-size:20px;margin:0;letter-spacing:-.5px} header .mark{color:var(--accent)} header p{margin:4px 0 0;color:var(--sub);font-size:12px} a{color:var(--accent)} main{display:grid;grid-template-columns:minmax(290px, .9fr) minmax(330px,1.2fr) minmax(205px,.55fr);gap:14px;max-width:1650px;margin:0 auto;padding:18px} section{background:var(--surface);border:1px solid var(--edge);border-radius:11px;min-width:0;overflow:hidden} .bar{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--edge);padding:12px 14px} .bar h2{font-size:13px;margin:0;font-weight:700}.sub{font-size:12px;color:var(--sub)} .body{padding:14px} .editor{width:100%;min-height:480px;height:calc(100vh - 310px);resize:vertical;background:#0c141f;color:#c6e4ee;border:0;display:block;padding:15px;font:13px/1.65 ui-monospace,Consolas,monospace;tab-size:2;outline:none;white-space:pre}.editor:focus{box-shadow:inset 0 0 0 1px var(--accent)} .toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.toolbar select{flex:1;min-width:0}.stage{padding:12px;background:#0e1722}.stage canvas{display:block;width:100%;aspect-ratio:1;border:1px solid #536170;border-radius:6px;cursor:crosshair;touch-action:none}.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}.stat{background:#0e1722;border:1px solid var(--edge);padding:10px;border-radius:7px}.stat b{display:block;font:600 20px ui-monospace,monospace;margin-top:4px}.stat small{color:var(--sub)} .timeline{width:100%;accent-color:var(--accent);margin:12px 0}.controls{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.controls output{font:12px ui-monospace,monospace;margin-left:auto}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.settings h3{font-size:12px;letter-spacing:.07em;text-transform:uppercase;margin:19px 0 10px;color:var(--sub)} .settings h3:first-child{margin-top:0}.key{display:flex;gap:14px;flex-wrap:wrap;color:var(--sub);font-size:11px;margin-top:8px}.dot{display:inline-block;height:8px;width:8px;border-radius:50%;margin-right:4px} .events{max-height:185px;overflow:auto;display:flex;flex-direction:column;gap:3px;margin-top:8px}.events button{display:grid;grid-template-columns:52px 1fr;text-align:left;font:11px ui-monospace,monospace;gap:6px;background:#101923;padding:7px}.events button.selected{border-color:var(--accent)} .events span{color:var(--sub)} .warnings{padding:0 14px 12px;color:#ffc875;font-size:12px;max-height:130px;overflow:auto}.warning{display:block;margin:6px 0}.help{color:var(--sub);font-size:12px;line-height:1.55;margin:9px 0}.file{position:absolute;inline-size:1px;block-size:1px;opacity:0;overflow:hidden}.status{min-height:18px}.wide{grid-column:1/-1} details{margin-top:14px;color:var(--sub);font-size:12px;line-height:1.6} summary{cursor:pointer;color:var(--text)} footer{padding:8px 18px 22px;color:var(--sub);text-align:center;font-size:12px}.red{color:#ff9c99}.green{color:var(--accent)} @media(max-width:1120px){main{grid-template-columns: minmax(270px,1fr) minmax(350px,1.25fr)}.settings{grid-column:1/-1}.settings .body{display:grid;grid-template-columns:1fr 1fr;gap:20px}.editor{height:510px}}@media(max-width:730px){header{padding:12px 14px}header p{display:none}main{display:flex;flex-direction:column;padding:10px}.editor{height:330px;min-height:240px}.settings .body{display:block}.stage{padding:8px}}
+</style></head>
+<body>
+<header><div><h1><span class="mark">MATLIB</span> Studio</h1><p>Autonomous code visualizer · VEX V5</p></div><div class="toolbar"><button id="example">Load example</button><button id="export">Save project</button><button id="import">Open project</button><input id="projectFile" class="file" type="file" accept=".json,application/json"></div></header>
+<main>
+<section><div class="bar"><h2>Autonomous code</h2><button id="codeFileButton">Open C++ file</button><input id="codeFile" class="file" type="file" accept=".cpp,.cc,.cxx,.h,.txt"></div>
+<div class="body"><div class="toolbar"><select id="routine" aria-label="Autonomous routine"></select><button id="run" class="primary">Visualize</button></div><p class="help">Paste MatLib commands or an entire C++ file. Choose a routine and visualize.</p></div>
+<textarea id="code" class="editor" aria-label="C++ autonomous code" spellcheck="false" wrap="off"></textarea><div class="body sub status" id="status" aria-live="polite"></div><div class="warnings" id="warnings" aria-live="polite"></div></section>
+<section><div class="bar"><h2>Field preview</h2><span class="sub">Click field to set start</span></div><div class="stage"><canvas id="field" width="864" height="864" aria-label="Top-down robot motion field"></canvas><div class="key"><span><i class="dot" style="background:#4ce1b6"></i>Forward</span><span><i class="dot" style="background:#f7b955"></i>Reverse</span><span><i class="dot" style="background:#81a7ff"></i>Swing</span></div></div>
+<div class="body"><div class="controls"><button id="play" class="primary">▶ Play</button><button id="reset">↺ Reset</button><button id="back" aria-label="Previous event">◀</button><button id="next" aria-label="Next event">▶</button><select id="speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select><output id="clock">0.00 s</output></div><input id="time" class="timeline" type="range" min="0" max="1" step=".01" value="0" aria-label="Playback time"><div class="statrow"><div class="stat"><small>Est. time</small><b id="total">0 s</b></div><div class="stat"><small>Travel</small><b id="travel">0 in</b></div><div class="stat"><small>Heading</small><b id="heading">0°</b></div></div><h3 style="font-size:13px;margin-bottom:0">Command timeline</h3><div class="events" id="events"></div></div></section>
+<section class="settings"><div class="bar"><h2>Field & robot setup</h2></div><div class="body"><div><h3>Game field</h3><div class="toolbar"><button id="upload">Upload field image</button><button id="clearImage">Clear</button><input id="imageFile" class="file" type="file" accept="image/png,image/jpeg,image/webp"></div><p class="help" id="imageName">Standard 12 ft × 12 ft grid</p><label><input type="checkbox" style="display:inline;width:auto" id="grid" checked> Show tile grid</label><h3>Starting position</h3><div class="fields"><label>X (in)<input id="x" type="number" value="36" min="0" max="144" step=".25"></label><label>Y (in)<input id="y" type="number" value="24" min="0" max="144" step=".25"></label><label class="wide">Default heading (°)<input id="startHeading" type="number" value="0" step="1"></label></div><p class="help">Origin is bottom-left. 0° faces up, positive angles turn clockwise. <code>setStartingAngle()</code> overrides the default heading.</p></div><div><h3>Robot dimensions (in)</h3><div class="fields"><label>Width<input id="width" type="number" value="18" min="1" max="48" step=".25"></label><label>Length<input id="length" type="number" value="18" min="1" max="48" step=".25"></label><label class="wide">Track width<input id="track" type="number" value="14" min="1" max="48" step=".25"></label></div><h3>Speed calibration</h3><div class="fields"><label>Drive (in/s)<input id="moveSpeed" type="number" value="45" min="1" max="200" step="1"></label><label>Turn (°/s)<input id="turnSpeed" type="number" value="200" min="1" max="2000" step="1"></label></div><p class="help">Estimates at 100% power. Tune using measured robot speeds. The preview does not simulate PID overshoot, traction, collisions, or motors.</p><details><summary>Supported commands</summary><p>move, turn, swingLeft, swingRight (including Async), driveStop, setStartingAngle, power limits, waits, waitUntil(!isMoving/Turning/Swinging()), wing extensions and intake spin/stop. Numeric literals only. Unsupported code is flagged.</p></details></div></div></section>
+</main>
+<footer>Independent tool · Canvas geometry adapted from <a href="https://github.com/Ashton254/VEX-ZED-Path-Planner" target="_blank" rel="noopener">ZED Path Planner</a> (MIT) · Your code and field images stay in your browser.</footer>
+<script>
+// From Ashton254/VEX-ZED-Path-Planner, MIT license. See LICENSE.
+function cubicBezierPoint(p0, c0, c1, p1, t) {
+    const u = 1 - t;
+    const tt = t * t;
+    const uu = u * u;
+    const uuu = uu * u;
+    const ttt = tt * t;
+
+    let x = uuu * p0.x;
+    x += 3 * uu * t * c0.x;
+    x += 3 * u * tt * c1.x;
+    x += ttt * p1.x;
+
+    let y = uuu * p0.y;
+    y += 3 * uu * t * c0.y;
+    y += 3 * u * tt * c1.y;
+    y += ttt * p1.y;
+
+    return { x, y };
+}
+
+// Evaluate derivative (tangent) on cubic Bezier at t for angle
+function cubicBezierTangent(p0, c0, c1, p1, t) {
+    const u = 1 - t;
+    let x =
+        3 * u * u * (c0.x - p0.x) +
+        6 * u * t * (c1.x - c0.x) +
+        3 * t * t * (p1.x - c1.x);
+    let y =
+        3 * u * u * (c0.y - p0.y) +
+        6 * u * t * (c1.y - c0.y) +
+        3 * t * t * (p1.y - c1.y);
+    return { x, y };
+}
+
+// Approximate length of a segment (linear or Bezier)
+function getSegmentLength(p0, p1, isBezier, cps) {
+    if (!isBezier) {
+        const dx = p1.x - p0.x;
+        const dy = p1.y - p0.y;
+        return Math.sqrt(dx * dx + dy * dy);
+    }
+    // Approximate Bezier length by sampling points
+    const samples = 100;
+    let length = 0;
+    let prev = p0;
+    for (let i = 1; i <= samples; i++) {
+        const t = i / samples;
+        const curr = cubicBezierPoint(p0, cps[0], cps[1], p1, t);
+        const dx = curr.x - prev.x;
+        const dy = curr.y - prev.y;
+        length += Math.sqrt(dx * dx + dy * dy);
+        prev = curr;
+    }
+    return length;
+}
+
+</script><script>
+/* MatLib Studio — deterministic, approximate command-level simulation. */
+(function(root){
+'use strict';
+const rad=a=>a*Math.PI/180;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const copy=p=>({...p});
+const number=s=>/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(s.trim())?Number(s):NaN;
+const demo=`void autonomous() {
+  setStartingAngle(0);
+  move(30);
+  turn(90);
+  leftWingExtend();
+  moveAsync(32);
+  wait(0.6, sec);
+  driveStop();
+  leftWingRetract();
+  move(-12);
+  swingRight(180);
+  setMovePowerLimit(60);
+  move(24);
+  turn(270);
+  move(15);
+}`;
+function clean(src){
+ return src.replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\/\*[\s\S]*?\*\/|\/\/[^\n]*/g,m=>m[0]==='/'?m.replace(/[^\n]/g,' '):m);
+}
+function routines(src){
+ const c=clean(src), results=[]; const re=/\bvoid\s+(\w+)\s*\([^)]*\)\s*\{/g; let m;
+ while((m=re.exec(c))){
+   let n=1, i=re.lastIndex, quote='';
+   for(;i<c.length&&n;i++){let ch=c[i];if(quote){if(ch==='\\'){i++;continue;}if(ch===quote)quote='';continue;}if(ch==='"'||ch==="'"){quote=ch;continue;}if(ch==='{')n++;if(ch==='}')n--;}
+   if(!n){results.push({name:m[1],body:c.slice(re.lastIndex,i-1),offset:c.slice(0,re.lastIndex).split('\n').length-1});re.lastIndex=i;}
+ }
+ return results.length?results:[{name:'Pasted commands',body:c,offset:0}];
+}
+function statements(r){
+ let result=[], start=0, depth=0, q='';
+ for(let i=0;i<r.body.length;i++){const c=r.body[i];if(q){if(c==='\\'){i++;continue;}if(c===q)q='';continue;}if(c==='"'||c==="'"){q=c;continue;}if(c==='(')depth++;if(c===')')depth--;if(c===';'&&depth===0){const raw=r.body.slice(start,i).trim();const line=r.offset+r.body.slice(0,start).split('\n').length+(r.body.slice(start,i).match(/^\s*/)?.[0].split('\n').length||1)-1;if(raw)result.push({raw,line});start=i+1;}}
+ if(r.body.slice(start).trim())result.push({raw:r.body.slice(start).trim(),line:r.offset+r.body.slice(0,start).split('\n').length});
+ return result;
+}
+function simulate(r,opt={}){
+ const cfg={x:36,y:24,heading:0,track:14,moveSpeed:45,turnSpeed:200,...opt};
+ let p={x:cfg.x,y:cfg.y,h:cfg.heading,left:false,right:false,intake:0,flywheel:false}, t=0, active=null, limits={move:80,turn:80,swing:80};
+ let segments=[],events=[],warnings=[],distance=0;
+ const event=(s)=>events.push({t,line:s.line,label:s.raw,p:copy(p)});
+ const poseAt=(a,u)=>{
+  const h=a.from.h+a.delta*u;
+  if(a.kind==='move')return {x:a.from.x+Math.sin(rad(a.from.h))*a.dist*u,y:a.from.y+Math.cos(rad(a.from.h))*a.dist*u,h};
+  if(a.kind.startsWith('swing')){
+   const sign=a.kind==='swingLeft'?-1:1;
+   const offset=sign*cfg.track/2;
+   const cx=a.from.x+offset*Math.cos(rad(a.from.h)),cy=a.from.y-offset*Math.sin(rad(a.from.h));
+   return {x:cx-offset*Math.cos(rad(h)),y:cy+offset*Math.sin(rad(h)),h};
+  }
+  return {x:a.from.x,y:a.from.y,h};
+ };
+ const advance=dt=>{
+   let left=Math.max(0,dt);
+   if(active&&left>0){
+    const a=active,chunk=Math.min(left,a.duration-a.elapsed),u0=a.elapsed/a.duration,u1=(a.elapsed+chunk)/a.duration;
+    const from=copy(p),next={...p,...poseAt(a,u1)};
+    if(chunk>0)segments.push({t0:t,t1:t+chunk,from,to:next,kind:a.kind,line:a.line,label:a.label,at:u=>({...from,...poseAt(a,u0+(u1-u0)*u)})});
+    distance+=a.kind==='move'?Math.abs(a.dist*(u1-u0)):a.kind.startsWith('swing')?Math.abs(rad(a.delta*(u1-u0))*cfg.track/2):0;
+    p=next;t+=chunk;left-=chunk;a.elapsed+=chunk;if(a.elapsed>=a.duration-1e-9)active=null;
+   }
+   if(left>1e-9){const from=copy(p);segments.push({t0:t,t1:t+left,from,to:from,kind:'wait',line:0,label:'wait',at:()=>from});t+=left;}
+ };
+ const finish=()=>{if(active)advance(active.duration-active.elapsed)};
+ const warn=(s,msg)=>warnings.push('Line '+s.line+': '+msg);
+ const controls=/\b(?:if|for|while|switch|do)\s*\(/;
+ if(controls.test(r.body.replace(/"(?:\\.|[^"\\])*"/g,'')))return {segments,events,warnings:['Control flow is unsupported. Paste a straight-line autonomous function or unroll its loops and branches.'],duration:0,distance:0,initial:copy(p),final:copy(p)};
+ const initial=copy(p);
+ for(const s of statements(r)){
+  const m=s.raw.match(/^([\w.]+)\s*\(([\s\S]*)\)$/);if(!m){warn(s,'Unsupported statement; skipped.');continue;}
+  const [,name,arg]=m;const args=arg.split(',').map(x=>x.trim()),n=number(args[0]||'');
+  if(['setStartingAngle','move','moveAsync','turn','turnAsync','swingLeft','swingRight','swingLeftAsync','swingRightAsync'].includes(name)){
+   if(!Number.isFinite(n)||Math.abs(n)>100000){warn(s,'Use a numeric literal in supported motion commands.');continue;}
+   if(name==='setStartingAngle'){p.h=n;event(s);continue;}
+   // A new MatLib motion replaces the currently running drivetrain command.
+   const kind=name.replace('Async',''),isMove=kind==='move',sw=kind.startsWith('swing');
+   const delta=isMove?0:n-p.h,dist=isMove?n:0,rate=isMove?cfg.moveSpeed:cfg.turnSpeed*(sw ? .5 : 1);
+   const base=isMove?'move':sw?'swing':'turn';
+   const d=(isMove?Math.abs(dist):Math.abs(delta))/(Math.max(.01,rate)*Math.max(.01,limits[base]/100));
+   active=null;event(s);
+   if(d>0){active={from:copy(p),kind,dist,delta,duration:d,elapsed:0,line:s.line,label:s.raw};if(!name.endsWith('Async'))finish();}
+   continue;
+  }
+  const lim=name.match(/^set(Move|Turn|Swing)PowerLimit$/);
+  if(lim){if(Number.isFinite(n)&&n>0&&n<=100)limits[lim[1].toLowerCase()]=n;else warn(s,'Expected power limit between 1 and 100.');event(s);continue;}
+  if(name==='wait'){
+   const unit=(args[1]||'').replace(/^vex::/,'');
+   if(!Number.isFinite(n)||n<0||!['msec','ms','sec','seconds'].includes(unit)||n>3600000){warn(s,'Use wait(number, sec) or wait(number, msec).');continue;}
+   event(s);advance(n/(['msec','ms'].includes(unit)?1000:1));continue;
+  }
+  if(name==='waitUntil'){const check=arg.trim().match(/^!\s*is(Moving|Turning|Swinging)\s*\(\s*\)$/);if(check){event(s);if(active&&((check[1]==='Moving'&&active.kind==='move')||(check[1]==='Turning'&&active.kind==='turn')||(check[1]==='Swinging'&&active.kind.startsWith('swing'))))finish();continue;}}
+  if(name==='driveStop'){active=null;event(s);continue;}
+  const wing=name.match(/^(left|right)Wing(Extend|Retract)$/);
+  if(wing){p[wing[1]]=wing[2]==='Extend';event(s);continue;}
+  if(name==='intake.spin'){p.intake=args[0]==='reverse'?-1:1;event(s);continue;}
+  if(name==='intake.stop'){p.intake=0;event(s);continue;}
+  if(name==='flywheelToggle'){p.flywheel=!p.flywheel;event(s);continue;}
+  if(/^Brain\.Screen\.|^Controller1\.Screen\.|^set(?:Move|Turn|Swing)(?:Constants|Threshold|Profile)$|^drive(?:Brake|Coast|Hold)$/.test(name)){event(s);continue;}
+  warn(s,'Unsupported command '+name+'; timing and motion may be incomplete.');event(s);
+ }
+ if(active){warnings.push('Routine ends with asynchronous motion still running; preview continues until its target.');finish();}
+ return {segments,events,warnings,duration:t,distance,initial,final:copy(p)};
+}
+function sample(plan,t){
+ t=clamp(t,0,plan.duration);
+ // Prefer the later state at event boundaries, including zero-duration actions.
+ const seg=plan.segments.find(s=>t>=s.t0&&t<s.t1);
+ if(seg)return seg.at((t-seg.t0)/(seg.t1-seg.t0));
+ return copy(plan.final);
+}
+root.MatLib={routines,simulate,sample,demo};
+if(typeof module!=='undefined')module.exports=root.MatLib;
+})(typeof globalThis!=='undefined'?globalThis:this);
+
+</script><script>
+'use strict';
+const $=id=>document.getElementById(id);
+const canvas=$('field'),ctx=canvas.getContext('2d'),S=canvas.width/144;
+let plan,available=[],time=0,playing=false,prev=null,fieldImg=null,imageData='',imageName='',timer;
+const settingIds=['x','y','startHeading','width','length','track','moveSpeed','turnSpeed'];
+const value=id=>Number($(id).value);
+const invalid=()=>settingIds.some(id=>!$(id).validity.valid||$(id).value==='');
+const options=()=>({x:value('x'),y:value('y'),heading:value('startHeading'),track:value('track'),moveSpeed:value('moveSpeed'),turnSpeed:value('turnSpeed')});
+const X=x=>x*S,Y=y=>(144-y)*S;
+function snapshot(){return {version:1,code:$('code').value,routine:$('routine').value,settings:Object.fromEntries(settingIds.map(id=>[id,$(id).value])),grid:$('grid').checked,imageData,imageName};}
+function save(){try{localStorage.setItem('matlib-studio-v1',JSON.stringify(snapshot()));}catch(e){$('status').textContent='Local storage full or unavailable. Use Save project to keep your work.';}}
+function selectRoutines(preferred){
+ available=MatLib.routines($('code').value);
+ const prevName=preferred||$('routine').value;
+ $('routine').replaceChildren(...available.map(r=>new Option(r.name,r.name)));
+ let likely=available.find(r=>/^(auto|skills)/i.test(r.name)&&/\b(move|turn|swing(?:Left|Right))(?:Async)?\s*\(/.test(r.body));
+ $('routine').value=available.some(r=>r.name===prevName)?prevName:(likely||available[0]).name;
+}
+function compile(preferred){
+ if(invalid()){$('status').textContent='Check robot and field settings.';return;}
+ playing=false;prev=null;time=0;selectRoutines(preferred);
+ plan=MatLib.simulate(available.find(r=>r.name===$('routine').value)||available[0],options());
+ $('status').textContent=plan.events.length+' commands · '+plan.warnings.length+' warning'+(plan.warnings.length===1?'':'s');
+ $('warnings').replaceChildren(...plan.warnings.map(w=>{const el=document.createElement('span');el.className='warning';el.textContent=w;return el;}));
+ $('time').max=Math.max(.01,plan.duration);$('total').textContent=plan.duration.toFixed(1)+' s';$('total').className=plan.duration>15?'red':'green';$('travel').textContent=plan.distance.toFixed(0)+' in';
+ $('events').replaceChildren(...plan.events.map(e=>{const b=document.createElement('button'),s=document.createElement('span'),d=document.createElement('div');s.textContent=e.t.toFixed(2)+'s';d.textContent=e.label;b.append(s,d);b.title='Line '+e.line;b.onclick=()=>{playing=false;time=e.t;render();};return b;}));
+ render();save();
+}
+function render(){
+ if(!plan)return;
+ const p=MatLib.sample(plan,time);
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ ctx.fillStyle='#263340';ctx.fillRect(0,0,canvas.width,canvas.height);
+ if(fieldImg)ctx.drawImage(fieldImg,0,0,canvas.width,canvas.height);
+ if($('grid').checked){ctx.strokeStyle=fieldImg?'rgba(255,255,255,.38)':'#54616d';ctx.lineWidth=1.5;for(let i=0;i<=144;i+=24){ctx.beginPath();ctx.moveTo(X(i),0);ctx.lineTo(X(i),canvas.height);ctx.moveTo(0,Y(i));ctx.lineTo(canvas.width,Y(i));ctx.stroke();}}
+ if(!fieldImg){ctx.font='18px system-ui';ctx.fillStyle='#9baaba';ctx.textAlign='center';for(let i=0;i<144;i+=24){ctx.fillText(i+12,X(i+12),canvas.height-8);ctx.fillText(i+12,25,Y(i+12));}}
+ for(const seg of plan.segments){if(seg.kind==='wait'||seg.kind==='turn')continue;const dx=seg.to.x-seg.from.x,dy=seg.to.y-seg.from.y;
+ const reverse=dx*Math.sin(seg.from.h*Math.PI/180)+dy*Math.cos(seg.from.h*Math.PI/180)<0;
+ ctx.strokeStyle=seg.kind.startsWith('swing')?'#81a7ff':reverse?'#f7b955':'#4ce1b6';ctx.lineWidth=4;ctx.globalAlpha=.5;
+ // Reuse the ZED path segment length helper for adaptive sampling.
+ const count=Math.max(4,Math.min(150,Math.ceil(getSegmentLength(seg.from,seg.to,false)/2)+Math.ceil(Math.abs(seg.to.h-seg.from.h)/5)));
+ const trace=u=>{ctx.beginPath();ctx.moveTo(X(seg.from.x),Y(seg.from.y));for(let i=1;i<=count;i++){const q=seg.at(i/count*u);ctx.lineTo(X(q.x),Y(q.y));}ctx.stroke();};
+ trace(1);ctx.globalAlpha=1;if(time>seg.t0){ctx.lineWidth=5;trace(Math.min(1,(time-seg.t0)/(seg.t1-seg.t0)));}ctx.setLineDash([]);
+ }
+ const first=plan.segments[0]?.from||plan.final;
+ ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(X(first.x),Y(first.y),5,0,Math.PI*2);ctx.fill();
+ // Robot drawing adapted from ZED's drawRobot: translate, rotate, body, heading arrow.
+ ctx.save();ctx.translate(X(p.x),Y(p.y));ctx.rotate(p.h*Math.PI/180);
+ const w=value('width')*S,l=value('length')*S;
+ ctx.fillStyle='#c9f4eb';ctx.strokeStyle='#0e4038';ctx.lineWidth=3;ctx.fillRect(-w/2,-l/2,w,l);ctx.strokeRect(-w/2,-l/2,w,l);
+ ctx.fillStyle='#284e48';for(const side of [-1,1])ctx.fillRect(side*w*.42-5,-l*.36,10,l*.72);
+ ctx.fillStyle='#20a98f';if(p.left)ctx.fillRect(-w*.9,-l*.34,w*.4,l*.15);if(p.right)ctx.fillRect(w*.5,-l*.34,w*.4,l*.15);
+ if(p.intake){ctx.fillStyle=p.intake>0?'#39c9a3':'#f7b955';ctx.fillRect(-w*.38,-l*.49,w*.76,l*.12);}
+ if(p.flywheel){ctx.fillStyle='#6d8fff';ctx.beginPath();ctx.arc(0,l*.12,w*.18,0,Math.PI*2);ctx.fill();}
+ ctx.strokeStyle='#123a31';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(0,l*.15);ctx.lineTo(0,-l*.34);ctx.lineTo(-w*.15,-l*.14);ctx.moveTo(0,-l*.34);ctx.lineTo(w*.15,-l*.14);ctx.stroke();ctx.restore();
+ $('time').value=time;$('clock').textContent=time.toFixed(2)+' / '+plan.duration.toFixed(2)+' s';$('heading').textContent=p.h.toFixed(0)+'°';$('play').textContent=playing?'❚❚ Pause':'▶ Play';$('play').disabled=plan.duration<=0;
+ let i=plan.events.findLastIndex(e=>e.t<=time);Array.from($('events').children).forEach((b,j)=>b.classList.toggle('selected',j===i));
+}
+function tick(now){if(playing&&plan){if(prev!==null)time=Math.min(plan.duration,time+(now-prev)/1000*value('speed'));prev=now;if(time>=plan.duration){playing=false;prev=null;}render();}else prev=null;requestAnimationFrame(tick);}
+$('play').onclick=()=>{if(time>=plan.duration)time=0;playing=!playing;prev=null;render();};
+$('reset').onclick=()=>{playing=false;time=0;render()};$('time').oninput=()=>{playing=false;time=Math.min(plan.duration,value('time'));render();};
+$('back').onclick=()=>{playing=false;time=plan.events.filter(e=>e.t<time-.001).at(-1)?.t||0;render()};
+$('next').onclick=()=>{playing=false;time=plan.events.find(e=>e.t>time+.001)?.t??plan.duration;render()};
+$('run').onclick=()=>compile();$('routine').onchange=()=>compile($('routine').value);
+$('code').oninput=()=>{clearTimeout(timer);timer=setTimeout(()=>compile(),300)};
+$('example').onclick=()=>{$('code').value=MatLib.demo;compile('autonomous')};
+settingIds.forEach(id=>$(id).onchange=()=>compile());
+$('grid').onchange=()=>{render();save()};
+canvas.addEventListener('pointerdown',e=>{const r=canvas.getBoundingClientRect();$('x').value=((e.clientX-r.left)/r.width*144).toFixed(2);$('y').value=((1-(e.clientY-r.top)/r.height)*144).toFixed(2);compile();});
+function applyImage(data,name){if(!data){fieldImg=null;imageData='';imageName='';$('imageName').textContent='Standard 12 ft × 12 ft grid';render();return;}
+ const image=new Image();image.onload=()=>{fieldImg=image;imageData=data;imageName=name;$('imageName').textContent=name+' · fits 144 × 144 in';render();save();};image.onerror=()=>{$('status').textContent='Could not decode field image.';};image.src=data;}
+$('upload').onclick=()=>$('imageFile').click();$('clearImage').onclick=()=>{applyImage('','');save()};
+$('imageFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>30*1024*1024){$('status').textContent='Choose PNG, JPG or WebP under 30 MB.';return;}
+ try{const bmp=await createImageBitmap(f),c=document.createElement('canvas');c.width=Math.min(1200,bmp.width);c.height=Math.max(1,Math.round(bmp.height*c.width/bmp.width));if(c.height>1200){c.width=Math.max(1,Math.round(c.width*1200/c.height));c.height=1200;}c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);bmp.close();applyImage(c.toDataURL('image/webp',.88),f.name);}catch{$('status').textContent='Unable to read image.';}e.target.value='';};
+$('codeFileButton').onclick=()=>$('codeFile').click();$('codeFile').onchange=async e=>{const f=e.target.files[0];if(f){if(f.size>2000000){$('status').textContent='C++ file too large.';return;}$('code').value=await f.text();compile();}e.target.value='';};
+function restore(d){if(typeof d.code!=='string'||d.version!==1)throw Error('Invalid project');$('code').value=d.code;
+ for(const id of settingIds){const n=Number(d.settings?.[id]);if(Number.isFinite(n)&&d.settings?.[id]!==undefined){const el=$(id),prior=el.value;el.value=n;if(!el.validity.valid)el.value=prior;}}
+ $('grid').checked=d.grid!==false;compile(d.routine);if(/^data:image\/(png|jpeg|webp);base64,/.test(d.imageData||''))applyImage(d.imageData,String(d.imageName||'Custom field'));else applyImage('','');save();}
+$('export').onclick=()=>{const a=document.createElement('a');const url=URL.createObjectURL(new Blob([JSON.stringify(snapshot(),null,2)],{type:'application/json'}));a.href=url;a.download='matlib-project.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+$('import').onclick=()=>$('projectFile').click();$('projectFile').onchange=async e=>{try{const f=e.target.files[0];if(f)restore(JSON.parse(await f.text()));}catch{$('status').textContent='Invalid project JSON.';}e.target.value='';};
+$('code').value=MatLib.demo;try{const local=localStorage.getItem('matlib-studio-v1');if(local)restore(JSON.parse(local));else compile();}catch{compile();}
+requestAnimationFrame(tick);
+
+</script>
+</body></html>
