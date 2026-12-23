@@ -31,6 +31,7 @@ SOFTWARE.
 
 /* Settings controls: keep editable values distinct from their muted labels. */
 .settings label{color:#becbd9}.settings h3{color:#c4d0dc}.settings input[type=number],.settings select{color:#f0f5fc;background:#1d2b3b;border-color:#4b6075;font-weight:550;opacity:1}.settings input[type=number]:hover,.settings select:hover{border-color:#8da6bd}.settings input[type=number]:focus-visible,.settings select:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}.settings input[type=checkbox]{accent-color:var(--accent)}.settings select option{background:#1d2b3b;color:#f0f5fc}.settings select option:disabled{color:#91a3b5}
+.wall-check{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:9px 12px;border-top:1px solid var(--edge);font-size:12px}.wall-check button{font-size:12px;padding:5px 8px;text-align:left;color:#a9e7d5}.wall-check button:disabled{opacity:1;cursor:default;background:transparent;border-color:transparent}.wall-check button.hit{color:#ff9e9e;background:#3b212b;border-color:#a64d5c}.wall-check label{font-size:12px;color:var(--sub);white-space:nowrap}.wall-check input{accent-color:var(--accent)}.time-row.wall-hit{box-shadow:inset 3px 0 #ff666d}.time-row.wall-hit button{color:#ff9e9e}.time-row.wall-hit.active{background:#3d252e}.editor-line.wall-hit{background:#ff6e6e30;border-color:#ff6e6e}
 </style></head>
 <body>
 <header><div><h1><span class="mark">MATLIB</span> Studio</h1><p>Autonomous code visualizer · VEX V5</p></div><div class="toolbar"><button id="example">Load example</button><button id="export">Save project</button><button id="import">Open project</button><input id="projectFile" class="file" type="file" accept=".json,application/json"></div></header>
@@ -38,9 +39,9 @@ SOFTWARE.
 <section><div class="bar"><h2>Autonomous code</h2><button id="codeFileButton">Open C++ file</button><input id="codeFile" class="file" type="file" accept=".cpp,.cc,.cxx,.h,.txt"></div>
 <div class="body"><div class="toolbar"><select id="routine" aria-label="Autonomous routine"></select><button id="run" class="primary">Visualize</button></div><p class="help">Paste MatLib commands or an entire C++ file. Times beside the code show elapsed time when each movement finishes.</p></div>
 <div class="editor-columns"><span>End time</span><span>C++ source</span></div><div class="editor-shell"><div class="time-gutter" aria-label="Movement completion times"><div id="codeTimes" class="time-gutter-track"></div></div><div class="editor-wrap"><div id="editorLine" class="editor-line" aria-hidden="true"></div><textarea id="code" class="editor" aria-label="C++ autonomous code" spellcheck="false" wrap="off"></textarea></div></div><div class="body sub status" id="status" aria-live="polite"></div><div class="warnings" id="warnings" aria-live="polite"></div></section>
-<section><div class="bar"><h2>Field preview</h2><span class="sub">Drag robot · drag handle to rotate</span></div><div class="stage"><canvas id="field" width="864" height="864" aria-label="Top-down robot motion field"></canvas><div class="key"><span><i class="dot" style="background:#4ce1b6"></i>Forward</span><span><i class="dot" style="background:#f7b955"></i>Reverse</span><span><i class="dot" style="background:#81a7ff"></i>Swing</span></div></div>
+<section><div class="bar"><h2>Field preview</h2><span class="sub">Drag robot · drag handle to rotate</span></div><div class="stage"><canvas id="field" width="864" height="864" aria-label="Top-down robot motion field"></canvas><div class="key"><span><i class="dot" style="background:#4ce1b6"></i>Forward</span><span><i class="dot" style="background:#f7b955"></i>Reverse</span><span><i class="dot" style="background:#81a7ff"></i>Swing</span><span><i class="dot" style="background:#ff6973"></i>Wall overlap</span></div></div><div class="wall-check"><button id="wallStatus" disabled aria-live="polite">No wall overlaps</button><label><input id="wallPause" type="checkbox" style="display:inline;width:auto;margin:0"> Pause at wall</label></div>
 <div class="body"><div class="controls"><button id="play" class="primary">▶ Play</button><button id="reset">↺ Reset</button><button id="back" aria-label="Previous movement">◀</button><button id="next" aria-label="Next movement">▶</button><select id="speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select><output id="clock">0.00 s</output></div><input id="time" class="timeline" type="range" min="0" max="1" step=".01" value="0" aria-label="Playback time"><div class="statrow"><div class="stat"><small>Est. time</small><b id="total">0 s</b></div><div class="stat"><small>Travel</small><b id="travel">0 in</b></div><div class="stat"><small>Heading</small><b id="heading">0°</b></div></div></div></section>
-<section class="settings"><div class="bar"><h2>Field & robot setup</h2></div><div class="body"><div><h3>Game field</h3><label>Field preset<select id="fieldPreset"><option value="match">Override · Match</option><option value="skills">Override · Skills</option><option value="blank">Blank grid</option><option value="custom" disabled>Custom image</option></select></label><div class="toolbar" style="margin-top:8px"><button id="upload">Upload field image</button><button id="clearImage">Blank field</button><input id="imageFile" class="file" type="file" accept="image/png,image/jpeg,image/webp"></div><p class="help" id="imageName">Override · Match</p><label><input type="checkbox" style="display:inline;width:auto" id="grid" checked> Show tile grid</label><h3>Starting position</h3><div class="fields"><label>X (in)<input id="x" type="number" value="36" min="0" max="144" step=".01"></label><label>Y (in)<input id="y" type="number" value="24" min="0" max="144" step=".01"></label><label class="wide">Default heading (°)<input id="startHeading" type="number" value="0" step="1"></label><label class="wide">Rotate entire route (°)<input id="rotation" type="number" value="0" step="0.1"></label></div><p class="help">Origin is bottom-left. 0° faces up, positive angles turn clockwise. <code>setStartingAngle()</code> overrides the default heading. Route rotation offsets every absolute heading and the whole path.</p></div><div><h3>Robot dimensions (in)</h3><div class="fields"><label>Width<input id="width" type="number" value="18" min="1" max="48" step=".25"></label><label>Length<input id="length" type="number" value="18" min="1" max="48" step=".25"></label><label class="wide">Track width<input id="track" type="number" value="14" min="1" max="48" step=".25"></label></div><h3>Speed calibration</h3><div class="fields"><label>Drive (in/s)<input id="moveSpeed" type="number" value="45" min="1" max="200" step="1"></label><label>Turn (°/s)<input id="turnSpeed" type="number" value="200" min="1" max="2000" step="1"></label></div><p class="help">Estimates at 100% power, including a 0.10 s settling period after each movement. Tune using measured robot speeds. The preview does not simulate PID overshoot, traction, collisions, or mechanisms.</p><details><summary>Supported commands</summary><p>move, turn, swingLeft, swingRight (including Async), driveStop, setStartingAngle, power limits, waits, waitUntil(!isMoving/Turning/Swinging()). Numeric literals only. Known mechanism commands are ignored; unsupported code is flagged.</p></details></div></div></section>
+<section class="settings"><div class="bar"><h2>Field & robot setup</h2></div><div class="body"><div><h3>Game field</h3><label>Field preset<select id="fieldPreset"><option value="match">Override · Match</option><option value="skills">Override · Skills</option><option value="blank">Blank grid</option><option value="custom" disabled>Custom image</option></select></label><div class="toolbar" style="margin-top:8px"><button id="upload">Upload field image</button><button id="clearImage">Blank field</button><input id="imageFile" class="file" type="file" accept="image/png,image/jpeg,image/webp"></div><p class="help" id="imageName">Override · Match</p><label><input type="checkbox" style="display:inline;width:auto" id="grid" checked> Show tile grid</label><h3>Starting position</h3><div class="fields"><label>X (in)<input id="x" type="number" value="36" min="0" max="144" step="any"></label><label>Y (in)<input id="y" type="number" value="24" min="0" max="144" step="any"></label><label class="wide">Default heading (°)<input id="startHeading" type="number" value="0" step="any"></label><label class="wide">Rotate entire route (°)<input id="rotation" type="number" value="0" step="any"></label></div><p class="help">Origin is bottom-left. 0° faces up, positive angles turn clockwise. <code>setStartingAngle()</code> overrides the default heading. Route rotation offsets every absolute heading and the whole path.</p></div><div><h3>Robot dimensions (in)</h3><div class="fields"><label>Width<input id="width" type="number" value="18" min="1" max="48" step=".25"></label><label>Length<input id="length" type="number" value="18" min="1" max="48" step=".25"></label><label class="wide">Track width<input id="track" type="number" value="14" min="1" max="48" step=".25"></label></div><h3>Speed calibration</h3><div class="fields"><label>Drive (in/s)<input id="moveSpeed" type="number" value="45" min="1" max="200" step="1"></label><label>Turn (°/s)<input id="turnSpeed" type="number" value="200" min="1" max="2000" step="1"></label></div><p class="help">Estimates at 100% power, including a 0.10 s settling period after each movement. Tune using measured robot speeds. Wall detection checks the rotated robot footprint against the field boundary. The planned path is preserved; wall response, field objects, PID overshoot, traction and mechanisms are not simulated.</p><details><summary>Supported commands</summary><p>move, turn, swingLeft, swingRight (including Async), driveStop, setStartingAngle, power limits, waits, waitUntil(!isMoving/Turning/Swinging()). Numeric literals only. Known mechanism commands are ignored; unsupported code is flagged.</p></details></div></div></section>
 </main>
 <footer>Independent tool · Canvas geometry adapted from <a href="https://github.com/Ashton254/VEX-ZED-Path-Planner" target="_blank" rel="noopener">ZED Path Planner</a> (MIT) · Override field renders: <a href="https://field-rendering.jerryio.com/" target="_blank" rel="noopener">Jerrylum</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, converted to WebP and cropped for display) · Your code and field images stay in your browser.</footer>
 <script>
@@ -192,8 +193,8 @@ function simulate(r,opt={}){
  if(controls.test(r.body.replace(/"(?:\\.|[^"\\])*"/g,'')))return {segments,events,completions,warnings:['Control flow is unsupported. Paste a straight-line autonomous function or unroll its loops and branches.'],duration:0,distance:0,initial:copy(p),final:copy(p)};
  const initial=copy(p);
  for(const s of statements(r)){
-  const m=s.raw.match(/^([\w.]+)\s*\(([\s\S]*)\)$/);if(!m){warn(s,'Unsupported statement; skipped.');continue;}
-  const [,name,arg]=m;const args=arg.split(',').map(x=>x.trim()),n=number(args[0]||'');
+  const m=s.raw.match(/^((?:\w+::)*[\w.]+)\s*\(([\s\S]*)\)$/);if(!m){warn(s,'Unsupported statement; skipped.');continue;}
+  const [,qualifiedName,arg]=m;const name=qualifiedName.split('::').at(-1);const args=arg.split(',').map(x=>x.trim()),n=number(args[0]||'');
   if(['setStartingAngle','move','moveAsync','turn','turnAsync','swingLeft','swingRight','swingLeftAsync','swingRightAsync'].includes(name)){
    if(!Number.isFinite(n)||Math.abs(n)>100000){warn(s,'Use a numeric literal in supported motion commands.');continue;}
    if(name==='setStartingAngle'){p.h=n+cfg.rotation;event(s);continue;}
@@ -216,9 +217,9 @@ function simulate(r,opt={}){
   if(name==='waitUntil'){const check=arg.trim().match(/^!\s*is(Moving|Turning|Swinging)\s*\(\s*\)$/);if(check){event(s);if(active&&((check[1]==='Moving'&&active.kind==='move')||(check[1]==='Turning'&&active.kind==='turn')||(check[1]==='Swinging'&&active.kind.startsWith('swing'))))finish();continue;}}
   if(name==='driveStop'){event(s);stopActive();continue;}
   // Mechanism commands do not contribute to this drivetrain-only preview.
-  if(/^(?:(?:left|right)Wing(?:Extend|Retract)|(?:intake|lift|flywheel|lock)(?:\.\w+|Toggle|On|Off)?)$/i.test(name))continue;
+  if(/^(?:(?:left|right)Wing(?:Extend|Retract)|(?:intake|lift|flywheel|lock)(?:\.\w+|Toggle|On|Off)?|lift(?:Up|Down)For|claw(?:Open|Close)For|autoSet(?:Tilt|Claw))$/i.test(name))continue;
   if(/^Brain\.Screen\.|^Controller1\.Screen\.|^set(?:Move|Turn|Swing)(?:Constants|Threshold|Profile)$|^drive(?:Brake|Coast|Hold)$/.test(name)){event(s);continue;}
-  warn(s,'Unsupported command '+name+'; timing and motion may be incomplete.');event(s);
+  warn(s,'Unsupported command '+qualifiedName+'; timing and motion may be incomplete.');event(s);
  }
  if(active){warnings.push('Routine ends with asynchronous motion still running; preview continues until its target.');finish();}
  return {segments,events,completions,warnings,duration:t,distance,initial,final:copy(p)};
@@ -230,7 +231,45 @@ function sample(plan,t){
  if(seg)return seg.at((t-seg.t0)/(seg.t1-seg.t0));
  return copy(plan.final);
 }
-root.MatLib={routines,simulate,sample,demo};
+// Footprint collision detection against the playable square, in field inches.
+// Touching the inner wall is allowed; overlap is flagged.
+function wallViolation(p,width,length,field=144){
+ const c=Math.cos(rad(p.h)),s=Math.sin(rad(p.h));let best=null;
+ for(const sx of [-1,1])for(const sy of [-1,1]){
+  const x=p.x+sx*width/2*c+sy*length/2*s,y=p.y-sx*width/2*s+sy*length/2*c;
+  const checks=[{depth:-x,wall:'left',x:0,y:clamp(y,0,field)},{depth:x-field,wall:'right',x:field,y:clamp(y,0,field)},{depth:-y,wall:'bottom',x:clamp(x,0,field),y:0},{depth:y-field,wall:'top',x:clamp(x,0,field),y:field}];
+  for(const v of checks)if(v.depth>1e-6&&(!best||v.depth>best.depth))best=v;
+ }
+ return best;
+}
+function detectWalls(plan,{width=18,length=18,field=144}={}){
+ const check=p=>wallViolation(p,width,length,field),contacts=[],lines=new Set();
+ function contact(seg,a,b,at){
+  const start=seg.t0+(seg.t1-seg.t0)*a,end=seg.t0+(seg.t1-seg.t0)*b;
+  const hit=check(seg.at(at));if(!hit)return;
+  seg.wallSpans.push({a,b});if(seg.line&&seg.kind!=='settle'&&seg.kind!=='wait')lines.add(seg.line);
+  const previous=contacts.at(-1);
+  if(previous&&start<=previous.end+1e-7){previous.end=Math.max(previous.end,end);return;}
+  contacts.push({t:start,end,line:seg.line,wall:hit.wall,x:hit.x,y:hit.y});
+ }
+ for(const seg of plan.segments){
+  seg.wallSpans=[];
+  const steps=Math.max(1,Math.min(10000,Math.ceil(Math.max(Math.hypot(seg.to.x-seg.from.x,seg.to.y-seg.from.y)/.25,Math.abs(seg.to.h-seg.from.h)/.5))));
+  let bad=!!check(seg.at(0)),start=bad?0:null,inside=bad?0:null;
+  // Refine detection of every enter/exit boundary by bisection.
+  for(let i=1;i<=steps;i++){
+   const u=i/steps,now=!!check(seg.at(u));
+   if(now!==bad){let lo=(i-1)/steps,hi=u;for(let j=0;j<25;j++){const mid=(lo+hi)/2;if(!!check(seg.at(mid))===bad)lo=mid;else hi=mid;}
+    if(now){start=hi;inside=hi;}else if(start!==null){contact(seg,start,hi,inside);start=null;inside=null;}
+    bad=now;
+   }
+   if(i===steps&&bad&&start!==null)contact(seg,start,1,inside);
+  }
+ }
+ if(!plan.segments.length){const hit=check(plan.final);if(hit)contacts.push({t:0,end:0,line:0,wall:hit.wall,x:hit.x,y:hit.y});}
+ return {contacts,lines};
+}
+root.MatLib={routines,simulate,sample,demo,wallViolation,detectWalls};
 if(typeof module!=='undefined')module.exports=root.MatLib;
 })(typeof globalThis!=='undefined'?globalThis:this);
 
@@ -238,13 +277,13 @@ if(typeof module!=='undefined')module.exports=root.MatLib;
 'use strict';
 const $=id=>document.getElementById(id);
 const canvas=$('field'),ctx=canvas.getContext('2d'),S=canvas.width/144;
-let plan,available=[],time=0,playing=false,prev=null,fieldImg=null,imageData='',imageName='',fieldMode='match',imageRequest=0,timer,lastLine=0,selectedEvent=null,drag=null;
+let plan,available=[],time=0,playing=false,prev=null,fieldImg=null,imageData='',imageName='',fieldMode='match',imageRequest=0,timer,lastLine=0,selectedEvent=null,drag=null,lastWallPause=-1;
 const settingIds=['x','y','startHeading','rotation','width','length','track','moveSpeed','turnSpeed'];
 const value=id=>Number($(id).value);
-const invalid=()=>settingIds.some(id=>!$(id).validity.valid||$(id).value==='');
+const invalid=()=>settingIds.find(id=>!$(id).validity.valid||$(id).value==='');
 const options=()=>({x:value('x'),y:value('y'),heading:value('startHeading'),rotation:value('rotation'),track:value('track'),moveSpeed:value('moveSpeed'),turnSpeed:value('turnSpeed')});
 const X=x=>x*S,Y=y=>(144-y)*S;
-function snapshot(){return {version:1,code:$('code').value,routine:$('routine').value,settings:Object.fromEntries(settingIds.map(id=>[id,$(id).value])),grid:$('grid').checked,fieldMode,imageData,imageName};}
+function snapshot(){return {version:1,code:$('code').value,routine:$('routine').value,settings:Object.fromEntries(settingIds.map(id=>[id,$(id).value])),grid:$('grid').checked,wallPause:$('wallPause').checked,fieldMode,imageData,imageName};}
 function save(){try{localStorage.setItem('matlib-studio-v1',JSON.stringify(snapshot()));}catch(e){$('status').textContent='Local storage full or unavailable. Use Save project to keep your work.';}}
 function selectRoutines(preferred){
  available=MatLib.routines($('code').value);
@@ -254,14 +293,16 @@ function selectRoutines(preferred){
  $('routine').value=available.some(r=>r.name===prevName)?prevName:(likely||available[0]).name;
 }
 function compile(preferred){
- if(invalid()){$('status').textContent='Check robot and field settings.';return;}
- playing=false;prev=null;time=0;selectedEvent=null;lastLine=0;selectRoutines(preferred);
+ clearTimeout(timer);timer=null;const bad=invalid();if(bad){$('status').textContent='Invalid '+($(bad).parentElement.textContent.trim()||bad)+'. '+($(bad).validationMessage||'Enter a number.');$(bad).reportValidity();return false;}
+ playing=false;prev=null;time=0;selectedEvent=null;lastLine=0;lastWallPause=-1;selectRoutines(preferred);
  plan=MatLib.simulate(available.find(r=>r.name===$('routine').value)||available[0],options());
+ plan.walls=MatLib.detectWalls(plan,{width:value('width'),length:value('length')});
+ const hits=plan.walls.contacts;const wall=$('wallStatus');wall.disabled=!hits.length;wall.classList.toggle('hit',!!hits.length);wall.textContent=hits.length?hits.length+' wall overlap'+(hits.length===1?'':'s')+' · first '+hits[0].t.toFixed(2)+' s':'No wall overlaps';wall.onclick=()=>{if(hits.length)seekCompletion(hits[0]);};
  $('status').textContent=plan.completions.length+' movements · '+plan.warnings.length+' warning'+(plan.warnings.length===1?'':'s');
  $('warnings').replaceChildren(...plan.warnings.map(w=>{const el=document.createElement('span');el.className='warning';el.textContent=w;return el;}));
  $('time').max=Math.max(.01,plan.duration);$('total').textContent=plan.duration.toFixed(1)+' s';$('total').className=plan.duration>15?'red':'green';$('travel').textContent=plan.distance.toFixed(0)+' in';
  buildCodeTimes();
- render();save();
+ render();save();return true;
 }
 function render(){
  if(!plan)return;
@@ -277,15 +318,17 @@ function render(){
  // Reuse the ZED path segment length helper for adaptive sampling.
  const count=Math.max(4,Math.min(150,Math.ceil(getSegmentLength(seg.from,seg.to,false)/2)+Math.ceil(Math.abs(seg.to.h-seg.from.h)/5)));
  const trace=u=>{ctx.beginPath();ctx.moveTo(X(seg.from.x),Y(seg.from.y));for(let i=1;i<=count;i++){const q=seg.at(i/count*u);ctx.lineTo(X(q.x),Y(q.y));}ctx.stroke();};
- trace(1);ctx.globalAlpha=1;if(time>seg.t0){ctx.lineWidth=5;trace(Math.min(1,(time-seg.t0)/(seg.t1-seg.t0)));}ctx.setLineDash([]);
+ trace(1);ctx.globalAlpha=1;if(time>seg.t0){ctx.lineWidth=5;trace(Math.min(1,(time-seg.t0)/(seg.t1-seg.t0)));}
+ for(const span of seg.wallSpans||[]){ctx.strokeStyle='#ff6973';ctx.lineWidth=6;ctx.beginPath();for(let i=0;i<=count;i++){const q=seg.at(span.a+(span.b-span.a)*i/count);if(i===0)ctx.moveTo(X(q.x),Y(q.y));else ctx.lineTo(X(q.x),Y(q.y));}ctx.stroke();}ctx.setLineDash([]);
  }
+ for(const hit of plan.walls.contacts){const x=X(Math.max(1.5,Math.min(142.5,hit.x))),y=Y(Math.max(1.5,Math.min(142.5,hit.y)));ctx.fillStyle='#ff6973';ctx.beginPath();ctx.arc(x,y,8,0,2*Math.PI);ctx.fill();ctx.strokeStyle='#3b1820';ctx.lineWidth=2;ctx.stroke();}
  const first=plan.segments[0]?.from||plan.final;
  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(X(first.x),Y(first.y),5,0,Math.PI*2);ctx.fill();
  
  // Robot drawing adapted from ZED's drawRobot: translate, rotate, body, heading arrow.
  ctx.save();ctx.translate(X(p.x),Y(p.y));ctx.rotate(p.h*Math.PI/180);
  const w=value('width')*S,l=value('length')*S;
- ctx.fillStyle='#c9f4eb';ctx.strokeStyle='#0e4038';ctx.lineWidth=3;ctx.fillRect(-w/2,-l/2,w,l);ctx.strokeRect(-w/2,-l/2,w,l);
+ const overlap=MatLib.wallViolation(p,value('width'),value('length'));ctx.fillStyle=overlap?'#ffb1b4':'#c9f4eb';ctx.strokeStyle=overlap?'#ff4955':'#0e4038';ctx.lineWidth=3;ctx.fillRect(-w/2,-l/2,w,l);ctx.strokeRect(-w/2,-l/2,w,l);
  ctx.fillStyle='#284e48';for(const side of [-1,1])ctx.fillRect(side*w*.42-5,-l*.36,10,l*.72);
  ctx.strokeStyle='#123a31';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(0,l*.15);ctx.lineTo(0,-l*.34);ctx.lineTo(-w*.15,-l*.14);ctx.moveTo(0,-l*.34);ctx.lineTo(w*.15,-l*.14);ctx.stroke();ctx.restore();
  if(!playing&&time===0){const handle=rotationHandle(first);ctx.strokeStyle='#4ce1b6';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(X(first.x),Y(first.y));ctx.lineTo(X(handle.x),Y(handle.y));ctx.stroke();ctx.fillStyle='#4ce1b6';ctx.beginPath();ctx.arc(X(handle.x),Y(handle.y),9,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#10251f';ctx.lineWidth=2;ctx.stroke();}
@@ -298,31 +341,37 @@ function buildCodeTimes(){
  const {height,padding}=editorMetrics(),groups=new Map();
  for(const e of plan.completions){if(!groups.has(e.line))groups.set(e.line,[]);groups.get(e.line).push(e);}
  $('codeTimes').replaceChildren(...Array.from(groups,([line,entries])=>{
-  const row=document.createElement('div');row.className='time-row';row.dataset.line=line;row.style.top=(padding+(line-1)*height)+'px';row.style.height=height+'px';
-  for(const e of entries){const btn=document.createElement('button');btn.textContent=e.t.toFixed(2)+'s';btn.dataset.time=e.t;btn.title=e.label+' completes at '+e.t.toFixed(2)+' s'+(e.interrupted?' (interrupted)':'');btn.setAttribute('aria-label','Seek to '+e.label+' completion at '+e.t.toFixed(2)+' seconds');btn.onclick=()=>seekCompletion(e);row.append(btn);}
+  const row=document.createElement('div');row.className='time-row'+(plan.walls.lines.has(line)?' wall-hit':'');row.dataset.line=line;row.style.top=(padding+(line-1)*height)+'px';row.style.height=height+'px';
+  for(const e of entries){const btn=document.createElement('button');btn.textContent=e.t.toFixed(2)+'s';btn.dataset.time=e.t;btn.title=e.label+' completes at '+e.t.toFixed(2)+' s'+(e.interrupted?' (interrupted)':'')+(plan.walls.lines.has(line)?' — wall overlap':'');btn.setAttribute('aria-label','Seek to '+e.label+' completion at '+e.t.toFixed(2)+' seconds');btn.onclick=()=>seekCompletion(e);row.append(btn);}
   return row;
  }));
 }
-function seekCompletion(e){playing=false;prev=null;time=e.t;selectedEvent=e;render();}
+function seekCompletion(e){playing=false;prev=null;time=e.t;lastWallPause=time;selectedEvent=e;render();}
 function highlightLine(line,follow){
  const editor=$('code'),highlight=$('editorLine'),{height,padding}=editorMetrics();
  if(!line||line>editor.value.split('\n').length){highlight.style.display='none';line=0;}
  else{const y=padding+(line-1)*height;if(follow&&line!==lastLine&&document.activeElement!==editor&&(y-editor.scrollTop<0||y+height-editor.scrollTop>editor.clientHeight))editor.scrollTop=Math.max(0,y-editor.clientHeight*.35);
  highlight.style.display='block';highlight.style.top=(y-editor.scrollTop)+'px';highlight.style.height=height+'px';}
- lastLine=line;$('codeTimes').style.transform='translateY('+(-editor.scrollTop)+'px)';
+ highlight.classList.toggle('wall-hit',plan.walls.lines.has(line));lastLine=line;$('codeTimes').style.transform='translateY('+(-editor.scrollTop)+'px)';
  for(const row of $('codeTimes').children){row.classList.toggle('active',Number(row.dataset.line)===line);for(const btn of row.children)btn.classList.toggle('done',time>=Number(btn.dataset.time)-1e-6);}
 }
 $('code').addEventListener('scroll',()=>highlightLine(lastLine,false));
- function tick(now){if(playing&&plan){selectedEvent=null;if(prev!==null)time=Math.min(plan.duration,time+(now-prev)/1000*value('speed'));prev=now;if(time>=plan.duration){playing=false;prev=null;}render();}else prev=null;requestAnimationFrame(tick);}
-$('play').onclick=()=>{if(time>=plan.duration)time=0;playing=!playing;selectedEvent=null;prev=null;render();};
-$('reset').onclick=()=>{playing=false;selectedEvent=null;time=0;render()};$('time').oninput=()=>{playing=false;selectedEvent=null;time=Math.min(plan.duration,value('time'));render();};
+ function tick(now){if(playing&&plan){
+  selectedEvent=null;
+  if(prev!==null){const target=Math.min(plan.duration,time+(now-prev)/1000*value('speed'));const hit=$('wallPause').checked?plan.walls.contacts.find(c=>c.t>=time-1e-9&&c.t<=target&&Math.abs(c.t-lastWallPause)>1e-7):null;
+   if(hit){time=hit.t;lastWallPause=hit.t;selectedEvent=hit;playing=false;}else time=target;
+  }
+  prev=playing?now:null;if(time>=plan.duration){playing=false;prev=null;}render();
+ }else prev=null;requestAnimationFrame(tick);}
+$('play').onclick=()=>{if(timer!==null&&timer!==undefined){if(!compile())return;}if(time>=plan.duration){time=0;lastWallPause=-1;}playing=!playing;selectedEvent=null;prev=null;render();};
+$('reset').onclick=()=>{playing=false;selectedEvent=null;time=0;lastWallPause=-1;render()};$('time').oninput=()=>{playing=false;selectedEvent=null;time=Math.min(plan.duration,value('time'));lastWallPause=-1;render();};
 $('back').onclick=()=>{const e=plan.completions.filter(e=>e.t<time-.001).at(-1);if(e)seekCompletion(e);else{$('reset').click();}};
 $('next').onclick=()=>{const e=plan.completions.find(e=>e.t>time+.001);if(e)seekCompletion(e);else{playing=false;selectedEvent=null;time=plan.duration;render();}};
-$('run').onclick=()=>compile();$('routine').onchange=()=>compile($('routine').value);
+$('run').onclick=()=>{if(compile()&&plan.duration>0){playing=true;prev=null;render();}};$('routine').onchange=()=>compile($('routine').value);
 $('code').oninput=()=>{clearTimeout(timer);timer=setTimeout(()=>compile(),300)};
 $('example').onclick=()=>{$('code').value=MatLib.demo;compile('autonomous')};
 settingIds.forEach(id=>$(id).onchange=()=>compile());
-$('grid').onchange=()=>{render();save()};
+$('grid').onchange=()=>{render();save()};$('wallPause').onchange=save;
 function firstPose(){return plan.segments[0]?.from||plan.final;}
 function rotationHandle(p){const dist=value('length')/2+8,angle=p.h*Math.PI/180;const x=p.x+Math.sin(angle)*dist,y=p.y+Math.cos(angle)*dist;return {x:Math.max(3,Math.min(141,x)),y:Math.max(3,Math.min(141,y))};}
 function fieldPoint(e){const r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width*144,y:(1-(e.clientY-r.top)/r.height)*144};}
@@ -351,7 +400,7 @@ $('imageFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(!['i
 $('codeFileButton').onclick=()=>$('codeFile').click();$('codeFile').onchange=async e=>{const f=e.target.files[0];if(f){if(f.size>2000000){$('status').textContent='C++ file too large.';return;}$('code').value=await f.text();compile();}e.target.value='';};
 function restore(d){if(typeof d.code!=='string'||d.version!==1)throw Error('Invalid project');const oldExample=MatLib.demo.replace('  moveAsync(32);','  leftWingExtend();\n  moveAsync(32);').replace('  move(-12);','  leftWingRetract();\n  move(-12);');$('code').value=d.code===oldExample?MatLib.demo:d.code;
  for(const id of settingIds){const n=Number(d.settings?.[id]);if(Number.isFinite(n)&&d.settings?.[id]!==undefined){const el=$(id),prior=el.value;el.value=n;if(!el.validity.valid)el.value=prior;}}
- $('grid').checked=d.grid!==false;compile(d.routine);if(/^data:image\/(png|jpeg|webp);base64,/.test(d.imageData||''))applyField('custom',d.imageData,String(d.imageName||'Custom field'));else applyField(['match','skills','blank'].includes(d.fieldMode)?d.fieldMode:'match');save();}
+ $('grid').checked=d.grid!==false;$('wallPause').checked=d.wallPause===true;compile(d.routine);if(/^data:image\/(png|jpeg|webp);base64,/.test(d.imageData||''))applyField('custom',d.imageData,String(d.imageName||'Custom field'));else applyField(['match','skills','blank'].includes(d.fieldMode)?d.fieldMode:'match');save();}
 $('export').onclick=()=>{const a=document.createElement('a');const url=URL.createObjectURL(new Blob([JSON.stringify(snapshot(),null,2)],{type:'application/json'}));a.href=url;a.download='matlib-project.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 $('import').onclick=()=>$('projectFile').click();$('projectFile').onchange=async e=>{try{const f=e.target.files[0];if(f)restore(JSON.parse(await f.text()));}catch{$('status').textContent='Invalid project JSON.';}e.target.value='';};
 $('code').value=MatLib.demo;try{const local=localStorage.getItem('matlib-studio-v1');if(local)restore(JSON.parse(local));else{compile();applyField('match');}}catch{compile();applyField('match');}
